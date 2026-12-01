@@ -5,3 +5,4 @@ export function checkGemini(key: string | undefined): Promise<{ok:boolean;model:
 export function generateShadowAudio(payload: unknown, key: string | undefined): Promise<{audio:string;model:string;voice:string}>;
 
 export function generateIpa(payload: unknown, key: string | undefined): Promise<{ipas:string[]}>;
+export function practiceChunks(payload: unknown, key: string | undefined): Promise<unknown>;
