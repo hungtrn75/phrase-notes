@@ -26,3 +26,5 @@
 .level-settings label{margin-bottom:8px;font-size:13px;color:#34483c;letter-spacing:0}
 .level-settings select{width:100%;padding:10px 12px;border:1px solid #dce4db;border-radius:6px;background:#fbfcfa;color:#34483c;font:inherit}
 .level-settings p{margin:8px 0 0;font-size:13px;line-height:1.5;color:#51695b}
+
+.doc-row{display:flex;align-items:center;gap:8px;border-bottom:1px solid #edf0ec}.doc-row .doc-item{flex:1;min-width:0;border-bottom:0}.doc-row .doc-item>span:nth-child(2){min-width:0;overflow-wrap:anywhere}.doc-row .danger{flex:none;border:1px solid #ead8d3;border-radius:6px;background:#fff8f6;color:#985447;padding:9px 12px;font-weight:650}.doc-row .danger:hover:not(:disabled){background:#f8e8e4;border-color:#d7aaa0}.doc-row .danger:focus-visible{outline:2px solid #985447;outline-offset:2px}
