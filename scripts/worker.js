@@ -2,6 +2,12 @@
 /* GEMINI */
 export default {async fetch(request,env){
  const url=new URL(request.url);
+ if(url.pathname==='/api/chunk-practice'){
+  if(!request.headers.get('oai-authenticated-user-id'))return new Response('Unauthorized',{status:401});
+  if(request.method!=='POST')return new Response('Method not allowed',{status:405});
+  try{return Response.json(await practiceChunks(await request.json(),request.headers.get('x-gemini-api-key')||env.GEMINI_API_KEY));}
+  catch(error){return Response.json({error:error.message||'Không thể ôn cụm từ.'},{status:400});}
+ }
  if(url.pathname==='/api/shadowing-ipa'){if(!request.headers.get('oai-authenticated-user-id'))return new Response('Unauthorized',{status:401});if(request.method!=='POST')return new Response('Method not allowed',{status:405});try{return Response.json(await generateIpa(await request.json(),request.headers.get('x-gemini-api-key')||env.GEMINI_API_KEY));}catch(e){return Response.json({error:e.message||'Không tạo được IPA.'},{status:400});}}
  if(url.pathname==='/api/shadowing-audio'){if(!request.headers.get('oai-authenticated-user-id'))return new Response('Unauthorized',{status:401});if(request.method!=='POST')return new Response('Method not allowed',{status:405});try{return Response.json(await generateShadowAudio(await request.json(),request.headers.get('x-gemini-api-key')||env.GEMINI_API_KEY));}catch(e){return Response.json({error:e.message||'Không tạo được âm thanh.'},{status:400});}}
  if(url.pathname==='/api/gemini-check'){if(!request.headers.get('oai-authenticated-user-id'))return new Response('Unauthorized',{status:401});if(request.method!=='POST')return new Response('Method not allowed',{status:405});try{return Response.json(await checkGemini(request.headers.get('x-gemini-api-key')||env.GEMINI_API_KEY));}catch(e){return Response.json({error:e.message||'Không thể kiểm tra Gemini.'},{status:400});}}
