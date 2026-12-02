@@ -54,3 +54,53 @@ export function addNoteToLibrary(library:Library,doc:Doc,annotation:Annotation,m
   return {library:{...library,chunks},id:chunk.id,
     message:previous?'Đã cập nhật nguồn của cụm này.':existing?'Đã thêm nguồn vào cụm có sẵn.':'Đã thêm cụm vào danh sách ôn.'};
 }
+
+export function mergeLibraries(current:Library, incoming:Library):Library {
+  const chunks = [...current.chunks];
+  const progress = {...current.progress};
+  const byPhrase = new Map(chunks.map((chunk,index)=>[phraseKey(chunk.phrase),index]));
+  const ids = new Map<string,string>();
+
+  for (const chunk of incoming.chunks) {
+    const key = phraseKey(chunk.phrase);
+    const index = byPhrase.get(key);
+    if (index === undefined) {
+      byPhrase.set(key,chunks.length);
+      chunks.push(chunk);
+      ids.set(chunk.id,chunk.id);
+      continue;
+    }
+    const existing = chunks[index];
+    ids.set(chunk.id,existing.id);
+    const sources = new Map((existing.sources??[]).map(source=>[sourceKey(source),source]));
+    for (const source of chunk.sources??[]) {
+      if (!sources.has(sourceKey(source))) sources.set(sourceKey(source),source);
+    }
+    chunks[index] = {...existing,context:existing.context||chunk.context};
+    if (sources.size) chunks[index].sources = [...sources.values()];
+  }
+
+  for (const [key,review] of Object.entries(incoming.progress)) {
+    const split = key.lastIndexOf(':');
+    const id = ids.get(key.slice(0,split));
+    if (!id || split<0) continue;
+    const target = id+key.slice(split);
+    if (!progress[target] || progress[target].reviewedAt<review.reviewedAt) progress[target] = review;
+  }
+
+  const issues = new Map(current.issues.map(issue=>[`${issue.chunkId}:${issue.kind}`,issue]));
+  for (const issue of incoming.issues) {
+    const chunkId = ids.get(issue.chunkId);
+    if (!chunkId) continue;
+    const key = `${chunkId}:${issue.kind}`;
+    const existing = issues.get(key);
+    const latest = existing && existing.lastSeen>=issue.lastSeen ? existing : issue;
+    issues.set(key,{...latest,chunkId,count:Math.max(existing?.count??0,issue.count)});
+  }
+
+  return {chunks,progress,issues:[...issues.values()]};
+}
+
+function sourceKey(source:ChunkSource) {
+  return `${source.documentId}:${source.start}:${source.end}`;
+}

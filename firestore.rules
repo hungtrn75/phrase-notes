@@ -7,5 +7,17 @@ service cloud.firestore {
     match /users/{userId}/documents/{documentId} {
       allow read, write: if request.auth != null && request.auth.uid == userId;
     }
+    match /users/{userId}/practice/library {
+      allow read: if request.auth != null && request.auth.uid == userId;
+      allow create, update: if request.auth != null && request.auth.uid == userId
+        && request.resource.data.keys().hasOnly(['payload'])
+        && request.resource.data.payload is string;
+    }
+    match /users/{userId}/practiceImports/{importId} {
+      allow read: if request.auth != null && request.auth.uid == userId;
+      allow create: if request.auth != null && request.auth.uid == userId
+        && request.resource.data.keys().hasOnly(['imported'])
+        && request.resource.data.imported == true;
+    }
   }
 }

@@ -1,0 +1,4 @@
+PHRASE_NOTES_BUNDLE_ID = com.phrasenotes.ios
+PHRASE_NOTES_API_HOST =
+GOOGLE_REVERSED_CLIENT_ID = com.googleusercontent.apps.configure-in-local-xcconfig
+#include? "Local.xcconfig"

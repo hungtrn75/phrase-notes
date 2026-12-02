@@ -1,5 +1,6 @@
-import {libraryKey,readLibrary,phraseKey,type ChunkSource} from './chunkLibrary';
-import {useEffect,useState, type FormEvent} from 'react';
+import {phraseKey,type ChunkSource} from './chunkLibrary';
+import {emptyLibrary,PracticeChangeError,practiceSyncError,updatePractice} from './practiceRepository';
+import {useEffect,useRef,useState, type FormEvent} from 'react';
 import {apiFetch} from './api';
 import {parseChunkInput} from './chunkInput';
 import {englishLevels,type EnglishLevel} from './geminiKeys';
@@ -47,21 +48,21 @@ async function requestPractice<T>(apiKey:string, payload:unknown):Promise<T> {
   return result as T;
 }
 
-export function ChunkPractice({uid, apiKey, level, onSettings}:{uid:string; apiKey:string; level:EnglishLevel; onSettings:()=>void}) {
-  const storageKey = libraryKey(uid);
-  const [library,setLibrary] = useState<Library>(()=>{
-    try {return readLibrary(storageKey);} catch {return {chunks:[],progress:{},issues:[]};}
-  });
+export function ChunkPractice({uid, syncedLibrary, syncFailed, retrySync, apiKey, level, onSettings}:{
+  uid:string; syncedLibrary:Library|null; syncFailed:boolean; retrySync:()=>void;
+  apiKey:string; level:EnglishLevel; onSettings:()=>void;
+}) {
+  const library = syncedLibrary ?? emptyLibrary;
+  const reachedTarget = useRef(false);
   useEffect(()=>{
     const target = location.hash.slice(1);
-    if (target.startsWith('chunk-')) document.getElementById(target)?.scrollIntoView({block:'center'});
-    function refresh(event:StorageEvent) {
-      if (event.key!==storageKey) return;
-      try {setLibrary(readLibrary(storageKey));} catch {setStorageError(true);}
+    if (!syncedLibrary || reachedTarget.current || !target.startsWith('chunk-')) return;
+    const row = document.getElementById(target);
+    if (row) {
+      row.scrollIntoView({block:'center'});
+      reachedTarget.current = true;
     }
-    window.addEventListener('storage',refresh);
-    return ()=>window.removeEventListener('storage',refresh);
-  },[storageKey]);
+  },[syncedLibrary]);
   const [batch,setBatch] = useState('');
   const [mode,setMode] = useState<Mode|'mixed'>('mixed');
   const [exercises,setExercises] = useState<Exercise[]>([]);
@@ -70,7 +71,8 @@ export function ChunkPractice({uid, apiKey, level, onSettings}:{uid:string; apiK
   const [feedback,setFeedback] = useState<Feedback|null>(null);
   const [busy,setBusy] = useState(false);
   const [error,setError] = useState('');
-  const [storageError,setStorageError] = useState(false);
+  const [saving,setSaving] = useState(false);
+  const [saveError,setSaveError] = useState('');
   const [editing,setEditing] = useState<Chunk|null>(null);
 
   const exercise = exercises[results.length];
@@ -79,39 +81,46 @@ export function ChunkPractice({uid, apiKey, level, onSettings}:{uid:string; apiK
   const today = dailyReviews(library);
   const dueCount = dueReviews(library).length;
   const weakSpots = library.issues.filter(issue=>issue.count>=2).sort((a,b)=>b.count-a.count||b.lastSeen-a.lastSeen);
-  const canStart = !busy && !editing && library.chunks.length>0;
+  const canStart = !busy && !saving && !editing && library.chunks.length>0;
 
-  function saveLibrary(next:Library) {
-    setLibrary(next);
+  async function saveLibrary(change:(current:Library)=>Library) {
+    if (saving) return false;
+    setSaving(true);
+    setSaveError('');
     try {
-      localStorage.setItem(storageKey,JSON.stringify(next));
-      setStorageError(false);
-    } catch {
-      setStorageError(true);
+      await updatePractice(uid,current=>({library:change(current)}));
+      return true;
+    } catch (reason) {
+      setSaveError(reason instanceof Error ? reason.message : practiceSyncError);
+      return false;
+    } finally {
+      setSaving(false);
     }
   }
 
-  function addChunks(event:FormEvent) {
+  async function addChunks(event:FormEvent) {
     event.preventDefault();
-    const entries = parseChunkInput(batch);
+    const input = batch;
+    const entries = parseChunkInput(input);
     if (!entries.length || entries.some(entry=>entry.phrase.length>240 || entry.context.length>500)) {
       setError('Mỗi cụm hoặc cấu trúc tối đa 240 ký tự, phần giải thích tối đa 500 ký tự.');
       return;
     }
-    const seen = new Set(library.chunks.map(chunk=>phraseKey(chunk.phrase)));
-    const additions:Chunk[] = [];
-    for (const entry of entries) {
-      if (seen.has(phraseKey(entry.phrase))) continue;
-      seen.add(phraseKey(entry.phrase));
-      additions.push({...entry,id:crypto.randomUUID()});
+    const candidates = entries.map(entry=>({...entry,id:crypto.randomUUID()}));
+    if (await saveLibrary(current=>{
+      const seen = new Set(current.chunks.map(chunk=>phraseKey(chunk.phrase)));
+      const additions = candidates.filter(chunk=>{
+        const key = phraseKey(chunk.phrase);
+        if (seen.has(key)) return false;
+        seen.add(key);
+        return true;
+      });
+      if (!additions.length) throw new PracticeChangeError('Các cụm này đã có trong danh sách.');
+      return {...current,chunks:[...current.chunks,...additions]};
+    })) {
+      setBatch(current=>current===input?'':current);
+      setError('');
     }
-    if (!additions.length) {
-      setError('Các cụm này đã có trong danh sách.');
-      return;
-    }
-    saveLibrary({...library,chunks:[...library.chunks,...additions]});
-    setBatch('');
-    setError('');
   }
 
   function resetSession(next:Exercise[] = []) {
@@ -120,6 +129,7 @@ export function ChunkPractice({uid, apiKey, level, onSettings}:{uid:string; apiK
     setFeedback(null);
     setAnswer('');
     setError('');
+    setSaveError('');
   }
 
   function startManual() {
@@ -172,19 +182,24 @@ export function ChunkPractice({uid, apiKey, level, onSettings}:{uid:string; apiK
 
   function saveResult(exercise:Exercise,result:Feedback) {
     const now = Date.now();
-    saveLibrary({
-      ...library,
-      progress:{
-        ...library.progress,
-        [exercise.id]:recordReview(library.progress[exercise.id],result.verdict,now),
-      },
-      issues:recordIssue(library.issues,exercise.chunkId,result.verdict,result.issue,exercise.focus?.kind,now),
+    return saveLibrary(current=>{
+      const chunk = current.chunks.find(item=>item.id===exercise.chunkId);
+      if (!chunk || chunk.phrase!==exercise.phrase || chunk.context!==exercise.context) {
+        throw new PracticeChangeError('Cụm này đã thay đổi. Hãy mở một bài ôn mới.');
+      }
+      return {
+        ...current,
+        progress:{
+          ...current.progress,
+          [exercise.id]:recordReview(current.progress[exercise.id],result.verdict,now),
+        },
+        issues:recordIssue(current.issues,exercise.chunkId,result.verdict,result.issue,exercise.focus?.kind,now),
+      };
     });
   }
 
-  function showFeedback(exercise:Exercise,result:Feedback) {
-    setFeedback(result);
-    saveResult(exercise,result);
+  async function showFeedback(exercise:Exercise,result:Feedback) {
+    if (await saveResult(exercise,result)) setFeedback(result);
   }
 
   function submitSpoken(exercise:Exercise,question:string,audio:PracticeRecording,prior?:SpokenTurn) {
@@ -193,19 +208,18 @@ export function ChunkPractice({uid, apiKey, level, onSettings}:{uid:string; apiK
     });
   }
 
-  function completeSpoken(exercise:Exercise,result:Feedback) {
-    saveResult(exercise,result);
-    setResults(previous=>[...previous,result]);
+  async function completeSpoken(exercise:Exercise,result:Feedback) {
+    if (await saveResult(exercise,result)) setResults(previous=>[...previous,result]);
   }
 
   async function grade(event:FormEvent) {
     event.preventDefault();
-    if (!exercise || !answer.trim() || feedback || busy) return;
+    if (!exercise || !answer.trim() || feedback || busy || saving) return;
     setBusy(true);
     setError('');
     const {question} = exercise;
     try {
-      showFeedback(exercise, await requestPractice<Feedback>(apiKey,{
+      await showFeedback(exercise, await requestPractice<Feedback>(apiKey,{
         action:'grade', level:exercise.level, item:{...taskPayload(exercise),question}, answer:answer.trim(),
       }));
     } catch (reason) {
@@ -223,36 +237,39 @@ export function ChunkPractice({uid, apiKey, level, onSettings}:{uid:string; apiK
     setError('');
   }
 
-  function saveEdit(event:FormEvent) {
+  async function saveEdit(event:FormEvent) {
     event.preventDefault();
     if (!editing?.phrase.trim()) return;
     const phrase = editing.phrase.trim();
-    if (library.chunks.some(chunk=>chunk.id!==editing.id && phraseKey(chunk.phrase)===phraseKey(phrase))) {
-      setError('Cụm này đã có trong danh sách.');
-      return;
-    }
-    const progress = {...library.progress};
-    const previous = library.chunks.find(chunk=>chunk.id===editing.id);
-    const changed = previous?.phrase!==phrase || previous?.context!==editing.context.trim();
-    if (changed) for (const skill of modes) delete progress[reviewId(editing.id,skill)];
-    saveLibrary({
-      chunks:library.chunks.map(chunk=>chunk.id===editing.id?{...editing,phrase,context:editing.context.trim()}:chunk),
-      progress,
-      issues:changed?library.issues.filter(issue=>issue.chunkId!==editing.id):library.issues,
-    });
-    setEditing(null);
-    setError('');
+    const context = editing.context.trim();
+    if (await saveLibrary(current=>{
+      const previous = current.chunks.find(chunk=>chunk.id===editing.id);
+      if (!previous) throw new PracticeChangeError('Cụm này đã được xóa trên thiết bị khác.');
+      if (current.chunks.some(chunk=>chunk.id!==editing.id && phraseKey(chunk.phrase)===phraseKey(phrase))) {
+        throw new PracticeChangeError('Cụm này đã có trong danh sách.');
+      }
+      const next = previous.phrase!==phrase || previous.context!==context ? clearReviews(current,editing.id) : current;
+      return {...next,chunks:current.chunks.map(chunk=>chunk.id===editing.id?{...chunk,phrase,context}:chunk)};
+    })) setEditing(null);
+  }
+
+  function clearReviews(current:Library, id:string):Library {
+    const progress = {...current.progress};
+    for (const skill of modes) delete progress[reviewId(id,skill)];
+    return {...current,progress,issues:current.issues.filter(issue=>issue.chunkId!==id)};
   }
 
   return <main className="chunk-workspace">
     <h1>Ôn cụm từ với Gemini</h1>
     {error&&<p className="chunk-error" role="alert">{error} <button type="button" onClick={onSettings}>Cài đặt</button></p>}
-    {storageError&&<p className="chunk-error" role="alert">Trình duyệt chưa lưu được thay đổi. Nội dung vẫn còn trong trang này.</p>}
+    {saveError&&<p className="chunk-error" role="alert">{saveError}</p>}
+    {syncFailed&&<p className="chunk-error" role="alert">{practiceSyncError} <button type="button" onClick={retrySync}>Thử lại</button></p>}
+    {!syncedLibrary && !syncFailed && <p role="status">Đang đồng bộ thư viện cụm từ…</p>}
 
-    {exercise ? <section className="card chunk-card">
+    {syncedLibrary && (exercise ? <section className="card chunk-card">
       <div className="chunk-meta">
         <span>Câu {results.length+1}/{exercises.length} · {modeNames[exercise.mode]} · {exercise.level}</span>
-        <button type="button" className="button subtle" disabled={busy} onClick={()=>resetSession()}>Về danh sách</button>
+        <button type="button" className="button subtle" disabled={busy || saving} onClick={()=>resetSession()}>Về danh sách</button>
       </div>
       <Sources key={exercise.id} sources={exercise.sources}/>
       {exercise.mode==='speaking' ? <SpeakingExercise
@@ -260,7 +277,8 @@ export function ChunkPractice({uid, apiKey, level, onSettings}:{uid:string; apiK
         opening={exercise.question}
         hints={exercise.hints}
         submit={(question,audio,prior)=>submitSpoken(exercise,question,audio,prior)}
-        complete={result=>completeSpoken(exercise,result)}
+        complete={result=>void completeSpoken(exercise,result)}
+        saving={saving}
       /> : <>
       <h2>{exercise.question}</h2>
       <p className="chunk-meta">{exercise.mode==='recall'?'Dùng cụm phù hợp để viết một câu tiếng Anh.':'Dịch câu trên sang tiếng Anh theo cách bạn sẽ nói.'}</p>
@@ -274,13 +292,13 @@ export function ChunkPractice({uid, apiKey, level, onSettings}:{uid:string; apiK
       <form onSubmit={grade}>
         <label>Câu trả lời tiếng Anh
           <textarea rows={3} maxLength={1500} value={answer} onChange={event=>setAnswer(event.target.value)}
-            disabled={busy || !!feedback} placeholder="Thử viết lại bằng lời của bạn…" />
+            disabled={busy || saving || !!feedback} placeholder="Thử viết lại bằng lời của bạn…" />
         </label>
         {!feedback&&<div className="chunk-actions">
-          <button className="button primary" disabled={busy || !answer.trim()}>{busy?'Đang nhận xét…':'Kiểm tra câu trả lời'}</button>
-          <button type="button" className="button subtle" disabled={busy} onClick={()=>{
+          <button className="button primary" disabled={busy || saving || !answer.trim()}>{busy?'Đang nhận xét…':'Kiểm tra câu trả lời'}</button>
+          <button type="button" className="button subtle" disabled={busy || saving} onClick={()=>{
             setError('');
-            showFeedback(exercise,{verdict:'retry',feedback:'Hãy thử đặt một câu khác với cụm này khi ôn lại.',natural:exercise.example,glossary:exercise.glossary,issue:null});
+            void showFeedback(exercise,{verdict:'retry',feedback:'Hãy thử đặt một câu khác với cụm này khi ôn lại.',natural:exercise.example,glossary:exercise.glossary,issue:null});
           }}>Xem câu mẫu</button>
         </div>}
       </form>
@@ -297,8 +315,8 @@ export function ChunkPractice({uid, apiKey, level, onSettings}:{uid:string; apiK
       <p>{results.length-toRetry.length} câu dùng đúng cụm · {toRetry.length} câu cần ôn thêm</p>
       {toRetry.length>0&&<ul className="chunk-retry-list">{toRetry.map(task=><li key={task.id}><strong lang="en">{task.phrase}</strong> · {modeNames[task.mode]}</li>)}</ul>}
       <div className="chunk-actions">
-        {toRetry.length>0&&<button className="button primary" disabled={busy} onClick={()=>void start(toRetry.map(task=>({...task,avoid:task.question})))}>{busy?'Đang tạo tình huống mới…':'Luyện lại với đề mới'}</button>}
-        <button className="button subtle" disabled={busy} onClick={()=>resetSession()}>Về danh sách</button>
+        {toRetry.length>0&&<button className="button primary" disabled={busy || saving} onClick={()=>void start(toRetry.map(task=>({...task,avoid:task.question})))}>{busy?'Đang tạo tình huống mới…':'Luyện lại với đề mới'}</button>}
+        <button className="button subtle" disabled={busy || saving} onClick={()=>resetSession()}>Về danh sách</button>
       </div>
     </section> : <>
     <section className="card chunk-today">
@@ -323,14 +341,14 @@ export function ChunkPractice({uid, apiKey, level, onSettings}:{uid:string; apiK
             <textarea rows={6} value={batch} maxLength={40000} onChange={event=>setBatch(event.target.value)}
               placeholder={'circle back on | hẹn trao đổi lại sau cuộc họp\n\nHand off + something + to + someone\n* Hand off: chuyển giao, bàn giao\n* Something: công việc hoặc trách nhiệm\n* To someone: cho một người hoặc đội khác'} />
           </label>
-          <button className="button primary" disabled={!batch.trim() || busy}>Thêm vào danh sách</button>
+          <button className="button primary" disabled={!batch.trim() || busy || saving}>Thêm vào danh sách</button>
         </form>
         <h2>Luyện thêm</h2>
         <p className="chunk-meta">Trình độ bài mới: <strong>{level} · {englishLevels[level]}</strong>{' '}
           <button type="button" className="chunk-settings-link" onClick={onSettings}>Đổi trình độ</button>
         </p>
         <label>Kiểu luyện
-          <select value={mode} disabled={busy} onChange={event=>setMode(event.target.value as typeof mode)}>
+          <select value={mode} disabled={busy || saving} onChange={event=>setMode(event.target.value as typeof mode)}>
             <option value="mixed">Kết hợp cả hai</option>
             <option value="recall">{modeNames.recall}</option>
             <option value="translation">{modeNames.translation}</option>
@@ -356,32 +374,29 @@ export function ChunkPractice({uid, apiKey, level, onSettings}:{uid:string; apiK
       </section>
       <section className="card chunk-card">
         <h2>Cụm từ của bạn <span className="count">{library.chunks.length}</span></h2>
-        <p className="chunk-meta">Danh sách và kết quả ôn được lưu trên trình duyệt này.</p>
         {!library.chunks.length&&<p>Thêm các cụm từ giao tiếp hoặc công việc để bắt đầu.</p>}
         <ul className="chunk-list">{library.chunks.map(chunk=><li key={chunk.id} id={'chunk-'+chunk.id}>
           {editing?.id===chunk.id ? <form onSubmit={saveEdit}>
             <label>Cụm từ hoặc cấu trúc<input required maxLength={240} value={editing.phrase} onChange={event=>setEditing({...editing,phrase:event.target.value})}/></label>
             <label>Giải thích hoặc bối cảnh<textarea rows={3} maxLength={500} value={editing.context} onChange={event=>setEditing({...editing,context:event.target.value})}/></label>
             <div className="chunk-actions">
-              <button className="button primary">Lưu</button>
+              <button className="button primary" disabled={saving}>Lưu</button>
               <button type="button" className="button subtle" onClick={()=>setEditing(null)}>Hủy</button>
             </div>
           </form> : <>
             <div><strong lang="en">{chunk.phrase}</strong>{chunk.context&&<p>{chunk.context}</p>}<Sources sources={chunk.sources}/></div>
-            <button type="button" className="button subtle" disabled={busy} aria-label={'Sửa '+chunk.phrase} onClick={()=>{setEditing(chunk);setError('');}}>Sửa</button>
-            <button type="button" className="button subtle" disabled={busy} aria-label={'Xóa '+chunk.phrase} onClick={()=>{
+            <button type="button" className="button subtle" disabled={busy || saving} aria-label={'Sửa '+chunk.phrase} onClick={()=>{setEditing(chunk);setError('');}}>Sửa</button>
+            <button type="button" className="button subtle" disabled={busy || saving} aria-label={'Xóa '+chunk.phrase} onClick={()=>{
               if (!window.confirm('Xóa cụm này và kết quả ôn của nó?')) return;
-              const progress = {...library.progress};
-              for (const skill of modes) delete progress[reviewId(chunk.id,skill)];
-              saveLibrary({
-                chunks:library.chunks.filter(entry=>entry.id!==chunk.id),progress,
-                issues:library.issues.filter(issue=>issue.chunkId!==chunk.id),
-              });
+              void saveLibrary(current=>({
+                ...clearReviews(current,chunk.id),
+                chunks:current.chunks.filter(entry=>entry.id!==chunk.id),
+              }));
             }}>Xóa</button>
           </>}
         </li>)}</ul>
       </section>
       </div>
-    </div></>}
+    </div></>)}
   </main>;
 }

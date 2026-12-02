@@ -1,0 +1,6 @@
+.DS_Store
+DerivedData/
+xcuserdata/
+*.xcuserstate
+Local.xcconfig
+FirebaseConfig/GoogleService-Info.plist

@@ -39,11 +39,12 @@ function encodeRecording(blob:Blob,mimeType:string):Promise<PracticeRecording> {
   });
 }
 
-export function SpeakingExercise({opening, hints, submit, complete}:{
+export function SpeakingExercise({opening, hints, submit, complete, saving=false}:{
   opening:string;
   hints:string[];
   submit:(question:string, recording:PracticeRecording, prior?:SpokenTurn)=>Promise<SpokenFeedback>;
   complete:(result:PracticeFeedback)=>void;
+  saving?:boolean;
 }) {
   const [first,setFirst] = useState<SpokenFeedback|null>(null);
   const [reply,setReply] = useState<SpokenFeedback|null>(null);
@@ -191,7 +192,7 @@ export function SpeakingExercise({opening, hints, submit, complete}:{
       <p className="chunk-example" lang="en">{reply.natural}</p>
       <PracticeGlossary terms={reply.glossary}/>
       <div className="chunk-actions">
-        <button type="button" className="button primary" onClick={advance}>
+        <button type="button" className="button primary" disabled={saving} onClick={advance}>
           {!first&&reply.followUp?'Trả lời câu hỏi tiếp':'Xong lượt nói'}
         </button>
         <button type="button" className="button subtle" onClick={()=>{setReply(null);setClip(null);}}>Nói lại câu này</button>

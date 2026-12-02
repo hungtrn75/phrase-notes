@@ -1,0 +1,5 @@
+PHRASE_NOTES_BUNDLE_ID = com.phrasenotes.ios
+// Chỉ điền hostname nếu API dùng domain khác Firebase Hosting mặc định.
+PHRASE_NOTES_API_HOST =
+// Sao chép trường REVERSED_CLIENT_ID từ GoogleService-Info.plist.
+GOOGLE_REVERSED_CLIENT_ID =

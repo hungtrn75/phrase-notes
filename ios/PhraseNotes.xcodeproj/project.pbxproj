@@ -1,0 +1,473 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 46;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		D9839EFF64214B9C8B76941D /* Flashcards.swift in Sources */ = {isa = PBXBuildFile; fileRef = DF65BEC1A5CB4F6784A13325 /* Flashcards.swift */; };
+		E3905DA718FD4365BA73F811 /* SelectableSource.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3925DA718FD4365BA73F812 /* SelectableSource.swift */; };
+		01BEB7D020A8F0A1D8C54F49 /* FirebaseConfig in Resources */ = {isa = PBXBuildFile; fileRef = E919BBE80CDD685315FA63C2 /* FirebaseConfig */; };
+		0966519A386C8A952C152615 /* Workspace.swift in Sources */ = {isa = PBXBuildFile; fileRef = C181FC0E0015BFFF6F1F5A17 /* Workspace.swift */; };
+		0B5BD7487247ABDB24729ACC /* Practice.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1BEB78382DC654481255F40C /* Practice.swift */; };
+		0C7127CF0320EEA33A36B485 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 888861E4AF54D3CADC849D44 /* Assets.xcassets */; };
+		1C53A102BCE80C9F8656BD86 /* Documents.swift in Sources */ = {isa = PBXBuildFile; fileRef = 40CE9FD0FE036584B762AF62 /* Documents.swift */; };
+		2574D40E2AB1D051DFDD122D /* StudyTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = EBB6002D7AF859A4CC678199 /* StudyTheme.swift */; };
+		26D70FE6FFAA91F96D8599D0 /* PracticeModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4F31B59ED6458B4B64840097 /* PracticeModels.swift */; };
+		468F760D741CD4801F12343B /* FirebaseStorage in Frameworks */ = {isa = PBXBuildFile; productRef = 84AE5B62B02A108124C33A05 /* FirebaseStorage */; };
+		4EDF77C56ED4B72721A0D80F /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 16E86990468019D63A7F21CB /* Models.swift */; };
+		55C8F367BB89C0A9DFCD3217 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 49BA380FFC22957380794E8B /* Foundation.framework */; };
+		6749B8BD146B52DEAF53E0D6 /* Cloud.swift in Sources */ = {isa = PBXBuildFile; fileRef = A8A504439F9DA1D17D93198A /* Cloud.swift */; };
+		7F298B0E2C1901B372CDF5BB /* GeminiAPI.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27DB480FAB027EB613589343 /* GeminiAPI.swift */; };
+		8A2B81EABECE0FAD73027A00 /* GoogleSignIn in Frameworks */ = {isa = PBXBuildFile; productRef = D0EA2CB6293023678E863DAA /* GoogleSignIn */; };
+		9F3C11DCE3F973D826A282C4 /* FirebaseFirestore in Frameworks */ = {isa = PBXBuildFile; productRef = 2E33542FA9393B8224D8F816 /* FirebaseFirestore */; };
+		BA4D0CDF67F71A8B4D9D91BC /* Audio.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5768353D795786B2D28B880E /* Audio.swift */; };
+		D12D017991273C60A3B6C0BD /* SignInView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F932F50CFFF84331F91C2BD /* SignInView.swift */; };
+		D26600638CF75B334D790A02 /* Shadowing.swift in Sources */ = {isa = PBXBuildFile; fileRef = 46E3D5DF4ECCF842F71E94B4 /* Shadowing.swift */; };
+		DFB75F42E6BC9024F839443F /* PhraseNotesApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9E123BCA958877E1813FA8DB /* PhraseNotesApp.swift */; };
+		F144C3E4EED6D2033C7387D1 /* FirebaseCore in Frameworks */ = {isa = PBXBuildFile; productRef = D71938D86322824EA39B0C4B /* FirebaseCore */; };
+		F47D4667B01EA0DCAD549AC3 /* FirebaseAuth in Frameworks */ = {isa = PBXBuildFile; productRef = 6406C261C94C483111148747 /* FirebaseAuth */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		DF65BEC1A5CB4F6784A13325 /* Flashcards.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Flashcards.swift; sourceTree = "<group>"; };
+		A3925DA718FD4365BA73F812 /* SelectableSource.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SelectableSource.swift; sourceTree = "<group>"; };
+		16E86990468019D63A7F21CB /* Models.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
+		1BEB78382DC654481255F40C /* Practice.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Practice.swift; sourceTree = "<group>"; };
+		27DB480FAB027EB613589343 /* GeminiAPI.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = GeminiAPI.swift; sourceTree = "<group>"; };
+		40CE9FD0FE036584B762AF62 /* Documents.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Documents.swift; sourceTree = "<group>"; };
+		46E3D5DF4ECCF842F71E94B4 /* Shadowing.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Shadowing.swift; sourceTree = "<group>"; };
+		49BA380FFC22957380794E8B /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
+		4F31B59ED6458B4B64840097 /* PracticeModels.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PracticeModels.swift; sourceTree = "<group>"; };
+		5768353D795786B2D28B880E /* Audio.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Audio.swift; sourceTree = "<group>"; };
+		6587AD933E3EA82BFDD13782 /* Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		6F932F50CFFF84331F91C2BD /* SignInView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SignInView.swift; sourceTree = "<group>"; };
+		747F3320A74F95EA3A74EA52 /* PhraseNotes.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = PhraseNotes.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		888861E4AF54D3CADC849D44 /* Assets.xcassets */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		9E123BCA958877E1813FA8DB /* PhraseNotesApp.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PhraseNotesApp.swift; sourceTree = "<group>"; };
+		A8A504439F9DA1D17D93198A /* Cloud.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Cloud.swift; sourceTree = "<group>"; };
+		C181FC0E0015BFFF6F1F5A17 /* Workspace.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Workspace.swift; sourceTree = "<group>"; };
+		D0ECD2D1F5135BBD8F0B20D4 /* Config.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = Config.xcconfig; sourceTree = "<group>"; };
+		E919BBE80CDD685315FA63C2 /* FirebaseConfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder; path = FirebaseConfig; sourceTree = "<group>"; };
+		EBB6002D7AF859A4CC678199 /* StudyTheme.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = StudyTheme.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		7CC1ABB0A43521A7BCCC0A14 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				55C8F367BB89C0A9DFCD3217 /* Foundation.framework in Frameworks */,
+				F144C3E4EED6D2033C7387D1 /* FirebaseCore in Frameworks */,
+				F47D4667B01EA0DCAD549AC3 /* FirebaseAuth in Frameworks */,
+				9F3C11DCE3F973D826A282C4 /* FirebaseFirestore in Frameworks */,
+				468F760D741CD4801F12343B /* FirebaseStorage in Frameworks */,
+				8A2B81EABECE0FAD73027A00 /* GoogleSignIn in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		1710170367453F3B9AFA6056 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				50931200A8BE5A1FA6EAE3DF /* iOS */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		50931200A8BE5A1FA6EAE3DF /* iOS */ = {
+			isa = PBXGroup;
+			children = (
+				49BA380FFC22957380794E8B /* Foundation.framework */,
+			);
+			name = iOS;
+			sourceTree = "<group>";
+		};
+		7397E77DF92F31EC8C5862DA /* PhraseNotes */ = {
+			isa = PBXGroup;
+			children = (
+				5768353D795786B2D28B880E /* Audio.swift */,
+				A8A504439F9DA1D17D93198A /* Cloud.swift */,
+				40CE9FD0FE036584B762AF62 /* Documents.swift */,
+				DF65BEC1A5CB4F6784A13325 /* Flashcards.swift */,
+				A3925DA718FD4365BA73F812 /* SelectableSource.swift */,
+				27DB480FAB027EB613589343 /* GeminiAPI.swift */,
+				16E86990468019D63A7F21CB /* Models.swift */,
+				9E123BCA958877E1813FA8DB /* PhraseNotesApp.swift */,
+				1BEB78382DC654481255F40C /* Practice.swift */,
+				4F31B59ED6458B4B64840097 /* PracticeModels.swift */,
+				46E3D5DF4ECCF842F71E94B4 /* Shadowing.swift */,
+				C181FC0E0015BFFF6F1F5A17 /* Workspace.swift */,
+				6587AD933E3EA82BFDD13782 /* Info.plist */,
+				EBB6002D7AF859A4CC678199 /* StudyTheme.swift */,
+				6F932F50CFFF84331F91C2BD /* SignInView.swift */,
+				888861E4AF54D3CADC849D44 /* Assets.xcassets */,
+			);
+			name = PhraseNotes;
+			path = PhraseNotes;
+			sourceTree = "<group>";
+		};
+		9AAC607682336E54C878F373 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				747F3320A74F95EA3A74EA52 /* PhraseNotes.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		F724982CCD92FC7F2C195A18 = {
+			isa = PBXGroup;
+			children = (
+				9AAC607682336E54C878F373 /* Products */,
+				1710170367453F3B9AFA6056 /* Frameworks */,
+				7397E77DF92F31EC8C5862DA /* PhraseNotes */,
+				D0ECD2D1F5135BBD8F0B20D4 /* Config.xcconfig */,
+				E919BBE80CDD685315FA63C2 /* FirebaseConfig */,
+			);
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		0C933FA1F5DA7437B8FF7552 /* PhraseNotes */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 42E86FE4727E3210F461485D /* Build configuration list for PBXNativeTarget "PhraseNotes" */;
+			buildPhases = (
+				BC9F2E26EDE6FB54E83CE4DF /* Sources */,
+				7CC1ABB0A43521A7BCCC0A14 /* Frameworks */,
+				C4F1E467BD0B06734ADA5FAC /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = PhraseNotes;
+			packageProductDependencies = (
+				D71938D86322824EA39B0C4B /* FirebaseCore */,
+				6406C261C94C483111148747 /* FirebaseAuth */,
+				2E33542FA9393B8224D8F816 /* FirebaseFirestore */,
+				84AE5B62B02A108124C33A05 /* FirebaseStorage */,
+				D0EA2CB6293023678E863DAA /* GoogleSignIn */,
+			);
+			productName = PhraseNotes;
+			productReference = 747F3320A74F95EA3A74EA52 /* PhraseNotes.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		FE50D8839E474A33C09B68CB /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					0C933FA1F5DA7437B8FF7552 = {
+						CreatedOnToolsVersion = 16.4;
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = 2105FB5BA140A4993544C4A7 /* Build configuration list for PBXProject "PhraseNotes" */;
+			compatibilityVersion = "Xcode 3.2";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = F724982CCD92FC7F2C195A18;
+			minimizedProjectReferenceProxies = 0;
+			packageReferences = (
+				703EA5D21C9B4E3477A76FEA /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */,
+				638A7FAC0F8721A9DB3D4EF0 /* XCRemoteSwiftPackageReference "GoogleSignIn-iOS" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 9AAC607682336E54C878F373 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				0C933FA1F5DA7437B8FF7552 /* PhraseNotes */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		C4F1E467BD0B06734ADA5FAC /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				01BEB7D020A8F0A1D8C54F49 /* FirebaseConfig in Resources */,
+				0C7127CF0320EEA33A36B485 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		BC9F2E26EDE6FB54E83CE4DF /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				BA4D0CDF67F71A8B4D9D91BC /* Audio.swift in Sources */,
+				6749B8BD146B52DEAF53E0D6 /* Cloud.swift in Sources */,
+				1C53A102BCE80C9F8656BD86 /* Documents.swift in Sources */,
+				D9839EFF64214B9C8B76941D /* Flashcards.swift in Sources */,
+				E3905DA718FD4365BA73F811 /* SelectableSource.swift in Sources */,
+				7F298B0E2C1901B372CDF5BB /* GeminiAPI.swift in Sources */,
+				4EDF77C56ED4B72721A0D80F /* Models.swift in Sources */,
+				DFB75F42E6BC9024F839443F /* PhraseNotesApp.swift in Sources */,
+				0B5BD7487247ABDB24729ACC /* Practice.swift in Sources */,
+				26D70FE6FFAA91F96D8599D0 /* PracticeModels.swift in Sources */,
+				D26600638CF75B334D790A02 /* Shadowing.swift in Sources */,
+				0966519A386C8A952C152615 /* Workspace.swift in Sources */,
+				2574D40E2AB1D051DFDD122D /* StudyTheme.swift in Sources */,
+				D12D017991273C60A3B6C0BD /* SignInView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		146BF642CE4E4852851BF689 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		5E932DCF4B60FDF9219999E3 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = D0ECD2D1F5135BBD8F0B20D4 /* Config.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = PhraseNotes/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				MARKETING_VERSION = 1.0;
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-ObjC",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(PHRASE_NOTES_BUNDLE_ID)";
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		8FA8FAEE08C00B9BB06F8E73 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = D0ECD2D1F5135BBD8F0B20D4 /* Config.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = PhraseNotes/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				MARKETING_VERSION = 1.0;
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-ObjC",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(PHRASE_NOTES_BUNDLE_ID)";
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		C7781C2EE22343B5990D45D8 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		2105FB5BA140A4993544C4A7 /* Build configuration list for PBXProject "PhraseNotes" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C7781C2EE22343B5990D45D8 /* Debug */,
+				146BF642CE4E4852851BF689 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		42E86FE4727E3210F461485D /* Build configuration list for PBXNativeTarget "PhraseNotes" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				5E932DCF4B60FDF9219999E3 /* Release */,
+				8FA8FAEE08C00B9BB06F8E73 /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		638A7FAC0F8721A9DB3D4EF0 /* XCRemoteSwiftPackageReference "GoogleSignIn-iOS" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/google/GoogleSignIn-iOS.git";
+			requirement = {
+				kind = exactVersion;
+				version = 8.0.0;
+			};
+		};
+		703EA5D21C9B4E3477A76FEA /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/firebase/firebase-ios-sdk.git";
+			requirement = {
+				kind = exactVersion;
+				version = 11.15.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		2E33542FA9393B8224D8F816 /* FirebaseFirestore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 703EA5D21C9B4E3477A76FEA /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseFirestore;
+		};
+		6406C261C94C483111148747 /* FirebaseAuth */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 703EA5D21C9B4E3477A76FEA /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseAuth;
+		};
+		84AE5B62B02A108124C33A05 /* FirebaseStorage */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 703EA5D21C9B4E3477A76FEA /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseStorage;
+		};
+		D0EA2CB6293023678E863DAA /* GoogleSignIn */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 638A7FAC0F8721A9DB3D4EF0 /* XCRemoteSwiftPackageReference "GoogleSignIn-iOS" */;
+			productName = GoogleSignIn;
+		};
+		D71938D86322824EA39B0C4B /* FirebaseCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 703EA5D21C9B4E3477A76FEA /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseCore;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = FE50D8839E474A33C09B68CB /* Project object */;
+}

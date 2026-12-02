@@ -2,7 +2,8 @@
 
 Ứng dụng ghi chú Anh–Việt chạy trên trình duyệt, lưu tài liệu trong IndexedDB của máy.
 
-Bản Android dùng Kotlin và Jetpack Compose nằm trong [thư mục android](android/README.md).
+- [Android](android/README.md) dùng Kotlin và Jetpack Compose.
+- [iOS](ios/README.md) dùng Swift và SwiftUI.
 
 ## Chạy local
 
@@ -33,6 +34,8 @@ Tạo API key Gemini, đặt `GEMINI_API_KEY` trong môi trường máy chủ (h
 
 Firestore cần kết nối mạng để lưu transaction. Chưa tự động chuyển dữ liệu từ Site thử nghiệm hoặc từ trình duyệt/origin khác.
 
+Thư viện **Ôn cụm từ** và tiến độ ôn đồng bộ theo tài khoản trên web và iOS. Để chuyển dữ liệu cũ, mở bản mới trên đúng địa chỉ web và trình duyệt đã lưu cụm từ hoặc trên iPhone đã có dữ liệu, rồi đăng nhập như trước. Ứng dụng tự gộp dữ liệu cũ vào thư viện Firestore của tài khoản và giữ bản gốc trên thiết bị.
+
 ## Shadowing
 
 Mở tài liệu rồi chọn **Luyện shadowing** để tạo bài luyện từ chính các câu tiếng Anh trong tài liệu; Gemini dịch từng câu sang tiếng Việt. Bài được lưu trong Firestore theo tài liệu và tài khoản. Mở bài để nghe từng câu hoặc lần lượt, thay đổi tốc độ/giọng, ẩn nghĩa và tự ghi âm. Giọng mẫu dùng giọng tổng hợp trên thiết bị; bản ghi âm nằm trong phiên, không được đồng bộ. Micro cần HTTPS hoặc localhost.
@@ -47,4 +50,4 @@ Thêm `VITE_FIREBASE_STORAGE_BUCKET` vào `.env.local` hoặc `.env` bằng tên
 
 `firebase.json` cấu hình Hosting phục vụ giao diện và chuyển `/api/**` tới Cloud Function xác thực Firebase ID token trước khi gọi Gemini. Firebase Hosting + Cloud Functions cần gói Blaze; các yêu cầu qua Hosting có giới hạn 60 giây, vì vậy tạo Shadowing hoặc audio dài có thể bị timeout. Cần kiểm thử thực tế bằng Firebase Emulator và tài khoản của bạn trước khi triển khai.
 
-Sau khi cài Firebase CLI, đăng nhập và chọn đúng project, chạy `npm install`, `npm install --prefix functions`, `npm run build`, rồi `firebase deploy --only functions,hosting`. Trước khi sử dụng hãy cấu hình Firebase Authentication cho domain Hosting và áp dụng Firestore/Storage rules trong Console. Không đưa `.env` hoặc Gemini key vào source; giá trị `VITE_FIREBASE_*` được nhúng vào bản build trình duyệt. Các key Gemini người dùng tự cài vẫn lưu trong trình duyệt của người đó.
+Sau khi cài Firebase CLI, đăng nhập và chọn đúng project, chạy `npm install`, `npm install --prefix functions`, `npm run build`, rồi `firebase deploy --only functions,hosting,firestore:rules`. Cấu hình Firebase Authentication cho domain Hosting và áp dụng Storage Rules trước khi dùng audio. Không đưa `.env` hoặc Gemini key vào source; giá trị `VITE_FIREBASE_*` được nhúng vào bản build trình duyệt. Các key Gemini người dùng tự cài vẫn lưu trong trình duyệt của người đó.
