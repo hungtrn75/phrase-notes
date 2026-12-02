@@ -2,6 +2,8 @@
 
 Ứng dụng ghi chú Anh–Việt chạy trên trình duyệt, lưu tài liệu trong IndexedDB của máy.
 
+Bản Android dùng Kotlin và Jetpack Compose nằm trong [thư mục android](android/README.md).
+
 ## Chạy local
 
 ```sh
