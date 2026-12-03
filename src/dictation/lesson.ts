@@ -30,6 +30,13 @@ export function readYouTubeSource(value: string): Lesson['youtube'] {
   return {videoId, url: `https://www.youtube.com/watch?v=${videoId}`};
 }
 
+export function readDictationHandoff(search: string): string {
+  const params = new URLSearchParams(search);
+  const videoId = params.get('youtube') ?? '';
+  return params.get('view') === 'dictation' && /^[\w-]{11}$/.test(videoId)
+    ? `https://www.youtube.com/watch?v=${videoId}` : '';
+}
+
 export function readSegments(value: unknown, durationMs: number): Segment[] {
   if (!Number.isSafeInteger(durationMs) || durationMs <= 0) throw new Error('Thời lượng tệp âm thanh không hợp lệ.');
   const rows = Array.isArray(value) ? value : value && typeof value === 'object' && 'segments' in value ? value.segments : null;

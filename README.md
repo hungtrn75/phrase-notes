@@ -58,6 +58,14 @@ Bài nghe và tiến độ được lưu riêng theo tài khoản trong Firestor
 
 Luồng dán link chạy trên Vite dev server hoặc Firebase Functions. Firebase Functions tự cài bản `yt-dlp` đã ghim và kiểm tra SHA-256 khi build. Trên máy phát triển Linux x64, chạy `npm run gcp-build --prefix functions` một lần. Trên macOS hoặc hệ khác, cài `yt-dlp` tương thích trên `PATH` hoặc đặt `YT_DLP_PATH` khi chạy Vite. Máy chủ cần truy cập được YouTube và máy chủ cung cấp audio của video.
 
+### Tiện ích Chrome
+
+1. Chạy `npm ci` và `npm run build:extension` để tạo thư mục `dist-extension`.
+2. Mở `chrome://extensions`, bật **Developer mode**, chọn **Load unpacked** rồi chọn thư mục `dist-extension`.
+3. Mở video YouTube và bấm **Tạo bài nghe chép** trên trình phát. Phrase Notes mở trong một tab mới với link đã điền sẵn. Bấm **Tạo bài từ link** trên web để xác nhận. Popup của tiện ích cho phép dán link thủ công hoặc đổi địa chỉ web sang tên miền riêng hay localhost.
+
+Tiện ích chỉ chuyển mã video sang web Phrase Notes. Cần triển khai bản web có hỗ trợ nhận link và Firebase Functions tạo bài để dùng trên tên miền chính.
+
 ## Firebase Hosting
 
 `firebase.json` cấu hình Hosting phục vụ giao diện và chuyển `/api/**` tới Cloud Function xác thực Firebase ID token trước khi gọi Gemini. Firebase Hosting + Cloud Functions cần gói Blaze; các yêu cầu qua Hosting có giới hạn 60 giây, vì vậy tạo Shadowing hoặc audio dài có thể bị timeout. Cần kiểm thử thực tế bằng Firebase Emulator và tài khoản của bạn trước khi triển khai.

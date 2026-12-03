@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Phrase Notes · Nghe chép</title>
+  </head>
+  <body class="w-[350px] max-w-full bg-[#f8f8f4] p-5 text-sm text-[#26352f]">
+    <main>
+      <h1 class="font-serif text-2xl leading-tight">Nghe chép với Phrase Notes</h1>
+      <form id="dictation-form" class="mt-4 space-y-3" novalidate>
+        <div>
+          <label class="block font-semibold" for="youtube">Đường dẫn YouTube</label>
+          <input id="youtube" name="youtube" type="url" required maxlength="2000" placeholder="https://www.youtube.com/watch?v=…"
+            class="mt-1 w-full rounded-lg border border-[#dce4db] bg-white px-3 py-2 focus-visible:outline-2 focus-visible:outline-[#49745a]" />
+          <p id="tab-status" class="mt-1 text-xs text-[#526a5d]" role="status"></p>
+        </div>
+        <details id="site-settings" class="rounded-lg border border-[#e1e8df] bg-white px-3 py-2">
+          <summary class="cursor-pointer font-semibold">Địa chỉ web Phrase Notes</summary>
+          <label class="sr-only" for="site">Địa chỉ web Phrase Notes</label>
+          <input id="site" name="site" type="url" required maxlength="300" class="mt-2 w-full rounded-md border border-[#dce4db] px-2 py-1.5 focus-visible:outline-2 focus-visible:outline-[#49745a]" />
+        </details>
+        <p id="error" class="text-[#923d31]" role="alert" hidden></p>
+        <button id="open" type="submit" disabled class="min-h-11 w-full cursor-pointer rounded-lg bg-[#314f3e] px-4 py-2.5 font-semibold text-white hover:bg-[#49745a] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#49745a] disabled:cursor-not-allowed disabled:opacity-50">Mở Nghe chép</button>
+      </form>
+    </main>
+    <script type="module" src="./popup.ts"></script>
+  </body>
+</html>

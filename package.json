@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite --host 127.0.0.1 --port 5173 --strictPort",
     "build": "tsc -b && vite build",
+    "build:extension": "tsc -p chrome-extension/tsconfig.json && vite build --config vite.extension.config.ts && vite build --config vite.extension.config.ts --mode content-script",
     "test": "vitest run",
     "preview": "vite preview --host 127.0.0.1"
   },

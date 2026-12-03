@@ -2,7 +2,7 @@ import {useEffect, useRef, useState, type FormEvent} from 'react';
 import {apiFetch} from '../api';
 import {storage} from '../firebase';
 import {DictationExercise} from './Dictation';
-import {readSegments, readYouTubeSource, type Lesson} from './lesson';
+import {readDictationHandoff, readSegments, readYouTubeSource, type Lesson} from './lesson';
 import {addLesson, getAudioType, getLessonAudio, observeLessons} from './repository';
 import {card, cardHeader, cardHeading, focusRing, formLabel, primaryButton, secondaryButton} from './styles';
 
@@ -32,7 +32,7 @@ function readDuration(file: File, contentType: string): Promise<number> {
 }
 
 function CreateFromYouTube({uid, disabled, onDone}: {uid: string; disabled: boolean; onDone: (lesson: Lesson) => void}) {
-  const [url, setUrl] = useState('');
+  const [url, setUrl] = useState(() => readDictationHandoff(window.location.search));
   const [progress, setProgress] = useState('');
   const [error, setError] = useState('');
   const request = useRef<AbortController | null>(null);
@@ -69,6 +69,11 @@ function CreateFromYouTube({uid, disabled, onDone}: {uid: string; disabled: bool
       setProgress('Đang lưu audio và bài nghe vào Firebase…');
       const saved = await addLesson(uid, {title, youtube, segments, audioDurationMs}, audio);
       if (!controller.signal.aborted) {
+        const page = new URL(window.location.href);
+        if (page.searchParams.has('youtube')) {
+          page.searchParams.delete('youtube');
+          window.history.replaceState(window.history.state, '', page);
+        }
         setUrl('');
         onDone(saved);
       }
