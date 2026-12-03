@@ -2,6 +2,7 @@
 /* GEMINI */
 export default {async fetch(request,env){
  const url=new URL(request.url);
+ if(url.pathname==='/api/dictation-youtube')return Response.json({error:'Tạo bài tự động từ YouTube cần máy chủ Firebase Functions. Bạn vẫn có thể nhập tệp thủ công.'},{status:501});
  if(url.pathname==='/api/chunk-practice'){
   if(!request.headers.get('oai-authenticated-user-id'))return new Response('Unauthorized',{status:401});
   if(request.method!=='POST')return new Response('Method not allowed',{status:405});

@@ -1,4 +1,5 @@
 import {useEffect, useRef, useState, type FormEvent} from 'react';
+import {apiFetch} from '../api';
 import {storage} from '../firebase';
 import {DictationExercise} from './Dictation';
 import {readSegments, readYouTubeSource, type Lesson} from './lesson';
@@ -28,6 +29,68 @@ function readDuration(file: File, contentType: string): Promise<number> {
     audio.onerror = finish;
     audio.src = url;
   });
+}
+
+function CreateFromYouTube({uid, disabled, onDone}: {uid: string; disabled: boolean; onDone: (lesson: Lesson) => void}) {
+  const [url, setUrl] = useState('');
+  const [progress, setProgress] = useState('');
+  const [error, setError] = useState('');
+  const request = useRef<AbortController | null>(null);
+  useEffect(() => () => request.current?.abort(), []);
+
+  async function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (disabled || request.current) return;
+    const controller = new AbortController();
+    request.current = controller;
+    setError('');
+    try {
+      const youtube = readYouTubeSource(url);
+      setProgress('Đang lấy audio và phụ đề từ YouTube…');
+      const response = await apiFetch('/api/dictation-youtube', {
+        method: 'POST', headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({videoId: youtube.videoId}), signal: controller.signal,
+      });
+      const data = await response.json().catch(() => null);
+      if (!response.ok) throw new Error(typeof data?.error === 'string' ? data.error : 'Máy chủ không tạo được bài từ YouTube.');
+      const title = data?.title;
+      const {extension, contentType, data: encoded} = data?.audio ?? {};
+      if (typeof title !== 'string' || !title.trim() || title.length > 160 || typeof encoded !== 'string' ||
+          !encoded || encoded.length > 8 * 1024 * 1024 ||
+          !((extension === 'm4a' && contentType === 'audio/mp4') || (extension === 'webm' && contentType === 'audio/webm'))) {
+        throw new Error('Máy chủ trả về bài nghe không hợp lệ.');
+      }
+      const audio = new File([Uint8Array.from(atob(encoded), byte => byte.charCodeAt(0))], `youtube.${extension}`, {type: contentType});
+      const audioDurationMs = await readDuration(audio, contentType);
+      const cues = readSegments(data.segments, Math.max(audioDurationMs, 300000));
+      const segments = readSegments(cues.filter(cue => cue.startMs < audioDurationMs)
+        .map(cue => ({...cue, endMs: Math.min(cue.endMs, audioDurationMs)})), audioDurationMs);
+      if (controller.signal.aborted) return;
+      setProgress('Đang lưu audio và bài nghe vào Firebase…');
+      const saved = await addLesson(uid, {title, youtube, segments, audioDurationMs}, audio);
+      if (!controller.signal.aborted) {
+        setUrl('');
+        onDone(saved);
+      }
+    } catch (error) {
+      if (!controller.signal.aborted) setError(error instanceof Error ? error.message : 'Không tạo được bài nghe.');
+    } finally {
+      if (request.current === controller) request.current = null;
+      if (!controller.signal.aborted) setProgress('');
+    }
+  }
+
+  return <form className="mt-5" onSubmit={event => void submit(event)}>
+    <label className={formLabel}>Đường dẫn YouTube
+      <input type="url" required value={url} onChange={event => {setUrl(event.target.value); setError('');}}
+        maxLength={2000} placeholder="https://www.youtube.com/watch?v=…" disabled={disabled || Boolean(progress)}
+        aria-describedby="dictation-youtube-help"/>
+    </label>
+    <p className="text-sm text-study-muted" id="dictation-youtube-help">Video công khai có phụ đề tiếng Anh, dài tối đa 5 phút.</p>
+    <button className={primaryButton} type="submit" disabled={disabled || !url.trim() || Boolean(progress)}>Tạo bài từ link</button>
+    {progress && <p role="status" className="text-sm text-study-muted">{progress}</p>}
+    {error && <p role="alert" className="text-sm text-study-error">{error}</p>}
+  </form>;
 }
 
 function ImportLesson({uid, onDone, onCancel}: {uid: string; onDone: () => void; onCancel: () => void}) {
@@ -71,7 +134,7 @@ function ImportLesson({uid, onDone, onCancel}: {uid: string; onDone: () => void;
   }
 
   return <section className={`${card} max-w-2xl`} aria-labelledby="dictation-import-title">
-    <h2 id="dictation-import-title" className={cardHeading}>Nhập bài từ YouTube</h2>
+    <h2 id="dictation-import-title" className={cardHeading}>Nhập audio và lời thoại</h2>
     <form onSubmit={event => void submit(event)}>
       <fieldset className="mx-0 mt-5 min-w-0 border-0 p-0" disabled={busy}>
         <label className={formLabel}>Tên bài<input name="title" required maxLength={160}/></label>
@@ -95,8 +158,8 @@ export function DictationLibrary({uid}: {uid: string}) {
   const [importOpen, setImportOpen] = useState(false);
   const [opening, setOpening] = useState(false);
   const [openError, setOpenError] = useState('');
-  const [opened, setOpened] = useState<{id: string; url: string; sourceUrl: string} | null>(null);
-  const active = opened && state.lessons.find(lesson => lesson.id === opened.id);
+  const [opened, setOpened] = useState<{lesson: Lesson; url: string; sourceUrl: string} | null>(null);
+  const active = opened && (state.lessons.find(lesson => lesson.id === opened.lesson.id) ?? opened.lesson);
 
   useEffect(() => {
     const onError = () => setState(current => ({...current, loading: false, error: 'Không tải được danh sách bài nghe. Hãy kiểm tra quyền Firestore.'}));
@@ -114,7 +177,7 @@ export function DictationLibrary({uid}: {uid: string}) {
       readSegments(lesson.segments, lesson.audioDurationMs);
       const sourceUrl = readYouTubeSource(lesson.youtube?.url ?? '').url;
       const url = await getLessonAudio(uid, lesson.id);
-      setOpened({id: lesson.id, url, sourceUrl});
+      setOpened({lesson, url, sourceUrl});
     } catch (error) {
       setOpenError(error instanceof Error && !('code' in error) ? error.message : 'Không tải được âm thanh. Hãy kiểm tra quyền Firebase Storage.');
     } finally {
@@ -144,10 +207,11 @@ export function DictationLibrary({uid}: {uid: string}) {
         : <section className={card} aria-labelledby="dictation-library-title">
           <div className={cardHeader}>
             <h2 id="dictation-library-title" className={cardHeading}>Bài nghe của bạn</h2>
-            <button type="button" className={primaryButton} disabled={!storage || opening} onClick={() => setImportOpen(true)}>Nhập bài từ YouTube</button>
+            <button type="button" className={secondaryButton} disabled={!storage || opening} onClick={() => setImportOpen(true)}>Nhập tệp thủ công</button>
           </div>
+          <CreateFromYouTube uid={uid} disabled={!storage || opening} onDone={lesson => void open(lesson)}/>
           {state.loading ? <p role="status">Đang tải danh sách bài…</p> : !state.error && state.lessons.length === 0
-            ? <p>Chưa có bài nghe. Nhập audio và lời thoại đã căn mốc để bắt đầu.</p> : null}
+            ? <p>Chưa có bài nghe.</p> : null}
           {state.lessons.length > 0 && <ul className="mx-0 mt-4 mb-0 list-none p-0">
             {state.lessons.map(lesson => <li key={lesson.id}><button type="button" className={`${focusRing} flex min-h-14 w-full items-center justify-between gap-3 border-0 border-b border-study-line bg-white px-1 py-3 text-left text-study-text hover:bg-green-50`} disabled={opening || !storage} onClick={() => void open(lesson)}>
               <span className="min-w-0 [overflow-wrap:anywhere]"><strong className="block text-sm">{lesson.title}</strong><small className="mt-1 block text-study-muted">{lesson.segments?.length ?? 0} câu</small></span><span aria-hidden="true">→</span>

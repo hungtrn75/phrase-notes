@@ -6,5 +6,6 @@ dist
 
 .env
 functions/node_modules
+functions/.tools/
 .firebase
 firebase-debug.log

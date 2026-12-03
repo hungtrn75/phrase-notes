@@ -46,6 +46,7 @@ export async function addLesson(uid: string, lesson: Omit<Lesson, 'id' | 'progre
     }
     throw new Error('Không lưu được bài. Hãy kiểm tra quyền Firestore và thử lại.');
   }
+  return {...lesson, id: target.id};
 }
 
 export function getLessonAudio(uid: string, id: string) {

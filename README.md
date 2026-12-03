@@ -52,9 +52,11 @@ Thêm `VITE_FIREBASE_STORAGE_BUCKET` vào `.env.local` hoặc `.env` bằng tên
 
 ## Nghe chép chính tả từ YouTube
 
-Sau khi đăng nhập, mở **Nghe chép → Nhập bài từ YouTube**. Nhập tên bài, đường dẫn video, tệp audio và tệp JSON đã căn mốc. Tệp JSON có mảng `segments`, mỗi phần tử có `text`, `startMs` và `endMs` tính bằng mili giây từ đầu tệp audio. Ví dụ về định dạng một câu là `{ "text": "See you tomorrow.", "startMs": 2000, "endMs": 3200 }`.
+Sau khi đăng nhập, mở **Nghe chép**, dán link video rồi chọn **Tạo bài từ link**. Máy chủ lấy audio gốc và phụ đề tiếng Anh của video công khai dài tối đa 5 phút. Khi lưu xong, ứng dụng mở bài để luyện. Nếu video thiếu phụ đề hoặc máy chủ không truy cập được YouTube, có thể chọn **Nhập tệp thủ công**. Tệp JSON nhập tay có mảng `segments`, mỗi phần tử có `text`, `startMs` và `endMs` tính bằng mili giây từ đầu tệp audio. Ví dụ `{ "text": "See you tomorrow.", "startMs": 2000, "endMs": 3200 }`.
 
 Bài nghe và tiến độ được lưu riêng theo tài khoản trong Firestore. Tệp audio được lưu trong Firebase Storage. Cần cấu hình `VITE_FIREBASE_STORAGE_BUCKET` và áp dụng cả `firestore.rules` lẫn `storage.rules` vào đúng dự án Firebase trước khi nhập bài.
+
+Luồng dán link chạy trên Vite dev server hoặc Firebase Functions. Firebase Functions tự cài bản `yt-dlp` đã ghim và kiểm tra SHA-256 khi build. Trên máy phát triển Linux x64, chạy `npm run gcp-build --prefix functions` một lần. Trên macOS hoặc hệ khác, cài `yt-dlp` tương thích trên `PATH` hoặc đặt `YT_DLP_PATH` khi chạy Vite. Máy chủ cần truy cập được YouTube và máy chủ cung cấp audio của video.
 
 ## Firebase Hosting
 
