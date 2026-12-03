@@ -7,14 +7,18 @@
 
 ## Chạy local
 
+Dùng Node.js 20 trở lên cho bản web.
+
 ```sh
-npm install
+npm ci
 npm run dev
 ```
 
 Mở http://127.0.0.1:5173. Dùng cùng địa chỉ và trình duyệt để mở lại tài liệu; dữ liệu của `localhost` và `127.0.0.1` là hai vùng lưu trữ riêng. Sau khi cài dependencies, ứng dụng không cần tài nguyên mạng. Dùng Xuất JSON để sao lưu.
 
 `npm run build` kiểm tra TypeScript và tạo bản build; `npm test` chạy kiểm thử.
+
+Màn Nghe chép dùng Tailwind CSS 4 qua Vite. Các lớp Tailwind được biên dịch từ `src/dictation` theo cấu hình trong `src/tailwind.css`, với Preflight tắt.
 
 ## Phạm vi hiện tại
 

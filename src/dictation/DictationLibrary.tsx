@@ -3,7 +3,10 @@ import {storage} from '../firebase';
 import {DictationExercise} from './Dictation';
 import {readSegments, readYouTubeSource, type Lesson} from './lesson';
 import {addLesson, getAudioType, getLessonAudio, observeLessons} from './repository';
-import './dictation.css';
+import {card, cardHeader, cardHeading, focusRing, formLabel, primaryButton, secondaryButton} from './styles';
+import '../tailwind.css';
+
+const uploadField = 'mt-2 block max-w-full text-sm! font-normal! file:mr-2 file:rounded-md file:border file:border-study-line file:bg-green-50 file:px-3 file:py-1.5';
 
 function readDuration(file: File, contentType: string): Promise<number> {
   const url = URL.createObjectURL(file.slice(0, file.size, contentType));
@@ -68,20 +71,20 @@ function ImportLesson({uid, onDone, onCancel}: {uid: string; onDone: () => void;
     }
   }
 
-  return <section className="dictation-card dictation-import" aria-labelledby="dictation-import-title">
-    <h2 id="dictation-import-title">Nhập bài từ YouTube</h2>
+  return <section className={`${card} max-w-2xl`} aria-labelledby="dictation-import-title">
+    <h2 id="dictation-import-title" className={cardHeading}>Nhập bài từ YouTube</h2>
     <form onSubmit={event => void submit(event)}>
-      <fieldset disabled={busy}>
-        <label>Tên bài<input name="title" required maxLength={160}/></label>
-        <label>Đường dẫn YouTube<input name="youtube" type="url" required placeholder="https://www.youtube.com/watch?v=…"/></label>
-        <label>Tệp âm thanh <input name="audio" type="file" accept=".mp3,.wav,.m4a,.aac,.ogg,.webm" required/></label>
-        <label>Lời thoại có mốc phát <input name="transcript" type="file" accept=".json,application/json" aria-describedby="dictation-format" required/></label>
-        <p id="dictation-format">Tệp JSON có mảng <code>segments</code>. Mỗi câu có <code>text</code>, <code>startMs</code> và <code>endMs</code> tính theo tệp âm thanh.</p>
+      <fieldset className="mx-0 mt-5 min-w-0 border-0 p-0" disabled={busy}>
+        <label className={formLabel}>Tên bài<input name="title" required maxLength={160}/></label>
+        <label className={formLabel}>Đường dẫn YouTube<input name="youtube" type="url" required placeholder="https://www.youtube.com/watch?v=…"/></label>
+        <label className={formLabel}>Tệp âm thanh <input className={uploadField} name="audio" type="file" accept=".mp3,.wav,.m4a,.aac,.ogg,.webm" required/></label>
+        <label className={formLabel}>Lời thoại có mốc phát <input className={uploadField} name="transcript" type="file" accept=".json,application/json" aria-describedby="dictation-format" required/></label>
+        <p id="dictation-format" className="text-sm leading-relaxed text-study-muted">Tệp JSON có mảng <code>segments</code>. Mỗi câu có <code>text</code>, <code>startMs</code> và <code>endMs</code> tính theo tệp âm thanh.</p>
       </fieldset>
-      {error && <p className="dictation-error" role="alert">{error}</p>}
-      <div className="dictation-import-actions">
-        <button type="button" className="button subtle" onClick={onCancel} disabled={busy}>Hủy</button>
-        <button type="submit" className="button primary" disabled={busy}>{busy ? 'Đang tải lên và lưu…' : 'Lưu bài nghe'}</button>
+      {error && <p className="text-sm text-study-error" role="alert">{error}</p>}
+      <div className="mt-4 flex flex-wrap justify-end gap-2.5">
+        <button type="button" className={secondaryButton} onClick={onCancel} disabled={busy}>Hủy</button>
+        <button type="submit" className={primaryButton} disabled={busy}>{busy ? 'Đang tải lên và lưu…' : 'Lưu bài nghe'}</button>
       </div>
     </form>
   </section>;
@@ -120,33 +123,35 @@ export function DictationLibrary({uid}: {uid: string}) {
     }
   }
 
-  return <main className="dictation-page">
-    <div className="dictation-heading">
-      {active && <button className="button subtle dictation-back" type="button" onClick={() => setOpened(null)}>← Danh sách bài</button>}
-      <h1>{active ? active.title : 'Nghe chép chính tả'}</h1>
-      {active && opened && <p>{active.segments.length} câu · <a href={opened.sourceUrl} target="_blank" rel="noreferrer">Video nguồn trên YouTube ↗</a></p>}
+  return <main className="mx-auto max-w-[1060px] px-4 pt-[clamp(2rem,6vw,4.25rem)] pb-16 sm:px-6">
+    <div className="mb-8">
+      {active && <button className={secondaryButton} type="button" onClick={() => setOpened(null)}>← Danh sách bài</button>}
+      <h1 className="mx-0 mt-2 mb-3 font-study-heading text-[clamp(2.25rem,6vw,3.75rem)] leading-none font-normal tracking-tight [overflow-wrap:anywhere]">
+        {active ? active.title : 'Nghe chép chính tả'}
+      </h1>
+      {active && opened && <p className="m-0 text-study-muted">{active.segments.length} câu · <a className={`${focusRing} text-study-accent`} href={opened.sourceUrl} target="_blank" rel="noreferrer">Video nguồn trên YouTube ↗</a></p>}
     </div>
     {active && opened ? <DictationExercise key={active.id} lesson={active} audioUrl={opened.url} uid={uid}/> : <>
-      {!storage && <p className="dictation-error" role="alert">Chưa cấu hình Firebase Storage cho bài nghe chép.</p>}
-      {state.error && <div className="dictation-list-error">
-        <p className="dictation-error" role="alert">{state.error}</p>
-        <button className="button subtle" type="button" onClick={() => {
+      {!storage && <p className="text-study-error" role="alert">Chưa cấu hình Firebase Storage cho bài nghe chép.</p>}
+      {state.error && <div className="mb-4">
+        <p className="text-study-error" role="alert">{state.error}</p>
+        <button className={secondaryButton} type="button" onClick={() => {
           setState(current => ({...current, loading: true, error: ''}));
           setRetry(current => current + 1);
         }}>Thử lại</button>
       </div>}
-      {openError && <p className="dictation-error" role="alert">{openError}</p>}
+      {openError && <p className="text-study-error" role="alert">{openError}</p>}
       {importOpen ? <ImportLesson uid={uid} onDone={() => setImportOpen(false)} onCancel={() => setImportOpen(false)}/>
-        : <section className="dictation-card" aria-labelledby="dictation-library-title">
-          <div className="dictation-exercise-heading">
-            <h2 id="dictation-library-title">Bài nghe của bạn</h2>
-            <button type="button" className="button primary" disabled={!storage || opening} onClick={() => setImportOpen(true)}>Nhập bài từ YouTube</button>
+        : <section className={card} aria-labelledby="dictation-library-title">
+          <div className={cardHeader}>
+            <h2 id="dictation-library-title" className={cardHeading}>Bài nghe của bạn</h2>
+            <button type="button" className={primaryButton} disabled={!storage || opening} onClick={() => setImportOpen(true)}>Nhập bài từ YouTube</button>
           </div>
           {state.loading ? <p role="status">Đang tải danh sách bài…</p> : !state.error && state.lessons.length === 0
             ? <p>Chưa có bài nghe. Nhập audio và lời thoại đã căn mốc để bắt đầu.</p> : null}
-          {state.lessons.length > 0 && <ul className="dictation-lesson-list">
-            {state.lessons.map(lesson => <li key={lesson.id}><button type="button" className="doc-item" disabled={opening || !storage} onClick={() => void open(lesson)}>
-              <span><strong>{lesson.title}</strong><small>{lesson.segments?.length ?? 0} câu</small></span><span className="arrow" aria-hidden="true">→</span>
+          {state.lessons.length > 0 && <ul className="mx-0 mt-4 mb-0 list-none p-0">
+            {state.lessons.map(lesson => <li key={lesson.id}><button type="button" className={`${focusRing} flex min-h-14 w-full items-center justify-between gap-3 border-0 border-b border-study-line bg-white px-1 py-3 text-left text-study-text hover:bg-green-50`} disabled={opening || !storage} onClick={() => void open(lesson)}>
+              <span className="min-w-0 [overflow-wrap:anywhere]"><strong className="block text-sm">{lesson.title}</strong><small className="mt-1 block text-study-muted">{lesson.segments?.length ?? 0} câu</small></span><span aria-hidden="true">→</span>
             </button></li>)}
           </ul>}
           {opening && <p role="status">Đang tải âm thanh…</p>}
