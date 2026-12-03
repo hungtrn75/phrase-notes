@@ -1,5 +1,4 @@
 import {useEffect,useMemo,useState} from 'react';
-import './listening.css';
 
 type ListeningLine={en:string};
 const isAnswer=(value:string)=>/[\p{L}\p{N}]/u.test(value);

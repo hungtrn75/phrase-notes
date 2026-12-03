@@ -1,0 +1,832 @@
+:root {
+  @apply font-study-sans text-study-ink [background:#f8f8f4] [font-synthesis:none];
+}
+
+* {
+  @apply box-border;
+}
+
+body {
+  @apply m-0;
+}
+
+button, input, textarea {
+  @apply [font:inherit];
+}
+
+button {
+  @apply cursor-pointer;
+}
+
+button:disabled {
+  @apply opacity-[.45] cursor-not-allowed;
+}
+
+header {
+  @apply h-[76px] [border-bottom:1px_solid_#e5e9e2] flex items-center justify-between [padding:0_6%];
+  @apply [background:#fcfcf9];
+}
+
+.brand {
+  @apply [border:0] [background:none] flex gap-[10px] items-center text-[21px] font-[750] tracking-[-1px];
+  @apply text-[#233a30];
+}
+
+.brand-light {
+  @apply font-normal;
+}
+
+.logo {
+  @apply text-[30px] text-[#56856c];
+}
+
+.header-right, .actions {
+  @apply flex items-center gap-[20px];
+}
+
+.status {
+  @apply text-[12px] text-[#77867c];
+}
+
+.status i {
+  @apply inline-block w-[7px] h-[7px] [background:#79ad87] rounded-[50%];
+}
+
+.status.warn i {
+  @apply [background:#d89843];
+}
+
+.button {
+  @apply [border:1px_solid_#dce4db];
+  @apply rounded-[7px] [padding:12px_16px] [background:white] text-study-text text-[13px] font-[650];
+}
+
+.button.primary {
+  @apply [background:#314f3e] border-study-accent text-white [padding:14px_19px];
+}
+
+.button.primary span {
+  @apply ml-[20px];
+}
+
+.button.subtle {
+  @apply [background:transparent];
+}
+
+.home {
+  @apply max-w-[1200px] [margin:0_auto] [padding:78px_24px_0];
+}
+
+.eyebrow, .step {
+  @apply text-[10px] font-[750] tracking-[1.8px] text-[#7b9986];
+}
+
+.home h1 {
+  @apply font-study-heading text-[57px] leading-[1.08] tracking-[-2.5px] font-normal [margin:19px_0];
+}
+
+.home h1 em {
+  @apply text-[#71967e] font-normal;
+}
+
+.intro {
+  @apply text-[15px] text-[#819087] leading-[1.7] mb-[45px];
+}
+
+.home-grid {
+  @apply grid grid-cols-[1.15fr_1fr] gap-[28px];
+}
+
+.card, .library, .reading-card, .sidebar {
+  @apply [background:#fff] [border:1px_solid_#e6ebe4];
+  @apply rounded-[10px];
+}
+
+.card, .library {
+  @apply p-[27px];
+}
+
+.section-heading, .modal-head {
+  @apply flex items-start justify-between;
+}
+
+.section-heading h2, .modal h2 {
+  @apply font-study-heading font-normal text-[25px] [margin:9px_0_25px];
+}
+
+.icon {
+  @apply text-[#72937d] text-[24px];
+}
+
+label {
+  @apply block text-[10px] font-[750] tracking-[1.1px] text-[#798b7e] mb-[17px];
+}
+
+.optional {
+  @apply float-right text-[#b3beb5] text-[9px];
+}
+
+input:not([type=color]):not([type=file]), textarea {
+  @apply block w-full [border:1px_solid_#e3e9e2] [background:#fbfcfa];
+  @apply rounded-[6px] p-[13px] mt-[9px] [outline:none] text-study-text tracking-[0] text-[14px];
+}
+
+input:focus, textarea:focus {
+  @apply border-[#85a991]!;
+}
+
+textarea {
+  @apply resize-y leading-[1.6];
+}
+
+.source-input {
+  @apply min-h-[155px];
+}
+
+.card-footer {
+  @apply flex justify-between items-center text-[#a1aea3] text-[11px];
+}
+
+.count {
+  @apply [font:12px_Inter,sans-serif] [background:#edf3ed] text-[#76927d] rounded-[20px] [padding:4px_8px];
+  @apply align-middle;
+}
+
+.empty {
+  @apply text-center [padding:38px_15px] text-[#95a399] text-[12px];
+}
+
+.empty strong {
+  @apply block text-[#677b6d] text-[13px];
+}
+
+.empty p {
+  @apply leading-[1.6];
+}
+
+.empty-icon {
+  @apply [margin:0_auto_17px] grid place-items-center w-[48px] h-[48px] rounded-[50%] [background:#f0f5ef];
+  @apply text-[#88a693] text-[22px];
+}
+
+.doc-item, .note-item {
+  @apply w-full text-left flex items-center gap-[14px] [border:0];
+  @apply [border-bottom:1px_solid_#edf0ec] [background:white] [padding:15px_2px] text-[#41584a];
+}
+
+.doc-item strong, .note-item strong {
+  @apply block text-[13px];
+}
+
+.doc-item small, .note-item small {
+  @apply block text-[#91a095] mt-[6px] leading-[1.5] whitespace-pre-wrap;
+}
+
+.doc-icon {
+  @apply [background:#edf4ed] rounded-[6px] p-[10px] text-[#7d9d85];
+}
+
+.arrow {
+  @apply ml-auto;
+}
+
+.import {
+  @apply block text-center [border:1px_dashed_#d6e1d6];
+  @apply rounded-[6px] p-[14px] [margin:24px_0_0] text-[#718b78] cursor-pointer tracking-[0] text-[12px];
+}
+
+.import input {
+  @apply hidden;
+}
+
+footer {
+  @apply flex justify-center gap-[15px] items-center [border-top:1px_solid_#e5eae3] mt-[70px] p-[25px];
+  @apply text-[#a6b2a8] tracking-[1.1px] text-[9px];
+}
+
+footer span {
+  @apply text-[#7da086] text-[16px];
+}
+
+.workspace {
+  @apply max-w-[1440px] m-auto [padding:40px_5%];
+}
+
+.workspace-head {
+  @apply flex justify-between items-center mb-[24px];
+}
+
+.title-input {
+  @apply [border:0]! [background:transparent]! p-0! [font:32px_Georgia,serif]! mt-[10px]!;
+}
+
+.toolstrip {
+  @apply flex items-center justify-between [padding:13px_18px] [background:#fff] [border:1px_solid_#e6ebe4];
+  @apply rounded-[8px] mb-[18px] gap-[15px] flex-wrap;
+}
+
+.palette, .tool-actions {
+  @apply flex items-center gap-[10px];
+}
+
+.palette>span, .reading-header {
+  @apply text-[10px] font-bold tracking-[1.2px] text-[#92a096] [margin-right:8px];
+}
+
+.swatch {
+  @apply w-[23px] h-[23px] [border:2px_solid_white];
+  @apply rounded-[50%] [outline:1px_solid_transparent];
+}
+
+.swatch.active {
+  @apply outline-[#6b8e76];
+}
+
+input[type=color] {
+  @apply [border:0] [background:none] w-[28px] h-[28px] p-0 cursor-pointer;
+}
+
+.tool-actions button, .position button {
+  @apply [border:0] [background:#f5f8f4];
+  @apply rounded-[5px] [padding:9px_12px] text-[#597363] text-[12px];
+}
+
+.workspace-grid {
+  @apply grid grid-cols-[minmax(0,1fr)_330px] gap-[18px] items-start;
+}
+
+.reading-card {
+  @apply [padding:28px_35px] min-h-[450px];
+}
+
+.reading-header {
+  @apply flex justify-between [margin:0_0_32px];
+}
+
+.reading {
+  @apply whitespace-pre-wrap [overflow-wrap:anywhere] max-w-[75ch] font-study-heading text-[20px] leading-[2];
+  @apply [word-spacing:.08em] [outline:none];
+}
+
+.reading.wide {
+  @apply leading-[2.8] [word-spacing:.14em];
+}
+
+.highlight {
+  @apply rounded-[3px] cursor-pointer box-decoration-clone;
+}
+
+.selection-bar {
+  @apply sticky bottom-[15px] flex gap-[10px] items-center mt-[20px] [background:#304d3c] text-white p-[10px];
+  @apply rounded-[7px] text-[12px];
+}
+
+.selection-bar span {
+  @apply overflow-hidden text-ellipsis whitespace-nowrap flex-1;
+}
+
+.selection-bar button {
+  @apply [border:0];
+  @apply rounded-[4px] p-[8px] text-[#34513e] [background:#f2f7ef];
+}
+
+.sidebar {
+  @apply min-h-[450px];
+}
+
+.tabs {
+  @apply flex [border-bottom:1px_solid_#e8eee7] [padding:0_20px];
+}
+
+.tabs button {
+  @apply [border:0] [background:none] [padding:20px_10px] text-[#96a399] text-[13px];
+}
+
+.tabs button.selected {
+  @apply text-[#3e604a] [border-bottom:2px_solid_#678e72] font-bold;
+}
+
+.tabs span {
+  @apply text-[10px] [background:#edf3ed] [padding:3px_6px] rounded-[10px];
+}
+
+.note-list, .translation {
+  @apply [padding:15px_20px];
+}
+
+.note-item {
+  @apply items-start;
+}
+
+.note-item>span:nth-child(2) {
+  @apply flex-1;
+}
+
+.note-color {
+  @apply w-[8px] self-stretch rounded-[4px];
+}
+
+.translation p {
+  @apply text-[12px] text-[#91a095];
+}
+
+.translation textarea {
+  @apply min-h-[300px];
+}
+
+.toast {
+  @apply fixed bottom-[20px] right-[20px] z-5 [background:#774d3e] text-white rounded-[7px] p-[14px];
+  @apply max-w-[420px] text-[13px];
+}
+
+.toast button {
+  @apply [border:0] [background:transparent] text-white ml-[12px];
+}
+
+.conflict {
+  @apply bottom-[75px] [background:#735c33];
+}
+
+.backdrop {
+  @apply fixed inset-0 [background:#20372bb0] grid place-items-center z-10 p-[20px];
+}
+
+.modal {
+  @apply [background:white] rounded-[10px] w-[min(100%,500px)] p-[28px] [box-shadow:0_20px_80px_#17291c33];
+}
+
+.modal h2 {
+  @apply [margin:8px_0_22px] [overflow-wrap:anywhere];
+}
+
+.close {
+  @apply [border:0] [background:none] text-[26px] text-[#93a196];
+}
+
+.modal textarea {
+  @apply min-h-[120px];
+}
+
+.position {
+  @apply flex gap-[8px] [margin:10px_0_20px];
+}
+
+.position button.active {
+  @apply [background:#dfece1] text-[#335d40];
+}
+
+.modal-footer {
+  @apply flex justify-between items-center;
+}
+
+.danger {
+  @apply [border:0] [background:none] text-[#a56c60] text-[12px];
+}
+
+.results {
+  @apply max-h-[300px] overflow-auto;
+}
+
+.results button {
+  @apply block w-full [border:0];
+  @apply [border-bottom:1px_solid_#eee] text-left [background:white] p-[12px] text-[13px] text-[#64796b];
+}
+
+@media (max-width:760px) {
+  header {
+    @apply [padding:0_20px];
+  }
+
+  .header-right .button {
+    @apply hidden;
+  }
+
+  .home {
+    @apply pt-[48px];
+  }
+
+  .home h1 {
+    @apply text-[43px];
+  }
+
+  .home-grid, .workspace-grid {
+    @apply grid-cols-[1fr];
+  }
+
+  .workspace {
+    @apply [padding:28px_16px];
+  }
+
+  .workspace-head {
+    @apply items-start gap-[15px] flex-col;
+  }
+
+  .actions {
+    @apply flex-wrap gap-[8px];
+  }
+
+  .reading-card {
+    @apply [padding:24px_20px] min-h-[300px];
+  }
+
+  .reading-header span:last-child {
+    @apply hidden;
+  }
+
+  .sidebar {
+    @apply min-h-[250px];
+  }
+
+  footer {
+    @apply flex-wrap text-center;
+  }
+
+  .tool-actions {
+    @apply flex-wrap;
+  }
+}
+
+.reading {
+  @apply relative leading-[3.4] [padding:22px_0];
+}
+
+.reading.wide {
+  @apply leading-[5.6];
+}
+
+.inline-notes {
+  @apply absolute inset-0 pointer-events-none whitespace-normal font-study-sans [word-spacing:normal];
+}
+
+.inline-note {
+  @apply absolute pointer-events-auto overflow-hidden text-ellipsis whitespace-nowrap text-center [border:0];
+  @apply [border-bottom:2px_solid] [background:#fffefb] text-[#566d5e] text-[12px] leading-[17px] h-[20px];
+  @apply [padding:0_3px] cursor-pointer;
+}
+
+.reading-wrap {
+  @apply relative;
+}
+
+.workspace-head>div:first-child {
+  @apply flex-1 min-w-0;
+}
+
+.workspace-head .title-input {
+  @apply w-full min-w-0;
+}
+
+.workspace-head .actions {
+  @apply shrink-0;
+}
+
+@media (max-width:760px) {
+  .workspace-head>div:first-child {
+    @apply w-full;
+  }
+}
+
+.workspace-head .title-input {
+  @apply [field-sizing:content] resize-none overflow-hidden leading-[1.25] min-h-[1.25em];
+}
+
+.inline-note[style*="rgb(199, 61, 61)"] {
+  @apply text-[#ad2525] [background:#fff3f3];
+}
+
+.note-item small.review-feedback {
+  @apply text-[#b12f2f];
+}
+
+.note-item small.review-correct {
+  @apply text-[#477b52];
+}
+
+.extra-notes {
+  @apply flex gap-[6px] flex-wrap [margin:0_0_15px];
+}
+
+.extra-notes button {
+  @apply [border:1px_solid_#dce8dc];
+  @apply rounded-[5px] [background:#f7faf6] text-[#597363] [padding:7px_9px] text-[12px];
+}
+
+.extra-notes button.active {
+  @apply [background:#dfece1];
+}
+
+.inline-note {
+  @apply text-left [padding:0_6px];
+}
+
+.inline-note.note-marker {
+  @apply text-center p-0 font-bold [background:#f4f8f2];
+}
+
+.editor-review {
+  @apply text-[13px] leading-[1.5] [margin:-12px_0_20px] [overflow-wrap:anywhere];
+}
+
+.note-palette {
+  @apply flex items-center gap-[10px] [margin:-8px_0_18px] text-[#798b7e] text-[12px];
+}
+
+.note-palette button {
+  @apply w-[26px] h-[26px] [border:2px_solid_white];
+  @apply rounded-[50%] cursor-pointer;
+}
+
+.note-palette button.active {
+  @apply [outline:2px_solid_#6b8e76];
+}
+
+.inline-note:focus-visible {
+  @apply [outline:2px_solid_#314f3e];
+  @apply outline-offset-[2px];
+}
+
+.spacing-controls {
+  @apply flex gap-[28px] flex-wrap items-center [background:#fff] [border:1px_solid_#e6ebe4];
+  @apply rounded-[8px] [padding:12px_18px] [margin:-8px_0_18px];
+}
+
+.spacing-controls label {
+  @apply flex items-center gap-[10px] m-0 text-[#597363] tracking-[0] text-[12px] font-semibold;
+}
+
+.spacing-controls output {
+  @apply min-w-[50px] tabular-nums text-study-text;
+}
+
+.spacing-controls input[type=range] {
+  @apply w-[135px] accent-[#56856c];
+}
+
+.speak-button {
+  @apply [border:1px_solid_#dce8dc];
+  @apply rounded-[6px] [background:#f5f8f4] text-[#466d52] [padding:8px_12px] [margin:-8px_0_20px] text-[13px];
+  @apply cursor-pointer;
+}
+
+@media (max-width:760px) {
+  header {
+    @apply h-auto min-h-[76px] gap-[8px];
+  }
+
+  .header-right {
+    @apply gap-[5px] flex-wrap justify-end;
+  }
+
+  .header-right .button.header-nav {
+    @apply inline-block p-[8px] text-[11px];
+  }
+
+  .header-right .status {
+    @apply hidden;
+  }
+}
+
+.gemini-key-list {
+  @apply [border:1px_solid_#e6ebe4];
+  @apply rounded-[6px] [margin:12px_0_20px] max-h-[180px] overflow-auto;
+}
+
+.gemini-key-row {
+  @apply flex items-center gap-[10px] p-[10px] [border-bottom:1px_solid_#eef1ed];
+}
+
+.gemini-key-row:last-child {
+  @apply [border-bottom:0];
+}
+
+.gemini-key-row label {
+  @apply flex-1 m-0 text-[13px] tracking-[0] text-study-text;
+}
+
+.gemini-key-row span {
+  @apply text-[12px] text-[#809085];
+}
+
+.gemini-key-row button {
+  @apply [border:0] [background:none] text-[#a56c60];
+}
+
+.key-error {
+  @apply text-[#a04032];
+}
+
+.modal {
+  @apply max-h-[90vh] overflow-auto;
+}
+
+.key-guide {
+  @apply [border:1px_solid_#dce8dc];
+  @apply rounded-[6px] p-[12px] [margin:12px_0_18px] text-[#536d5c] text-[13px] leading-[1.5];
+}
+
+.key-guide summary {
+  @apply cursor-pointer font-bold;
+}
+
+.key-guide ol {
+  @apply pl-[20px];
+}
+
+.key-guide li {
+  @apply [margin:8px_0];
+}
+
+.key-guide a {
+  @apply text-[#356b4b];
+}
+
+.key-guide p {
+  @apply mb-0;
+}
+
+/* Keep the writing task prominent; advanced formatting stays available on demand. */
+
+.note-content {
+  @apply [margin:20px_0_4px];
+}
+
+.note-content textarea {
+  @apply min-h-[100px];
+}
+
+.note-hint {
+  @apply [margin:0_0_18px] text-[#91a095] text-[11px];
+}
+
+.note-options {
+  @apply [border-top:1px_solid_#e8eee7] [border-bottom:1px_solid_#e8eee7] mb-[20px] [padding:13px_0];
+}
+
+.note-options summary {
+  @apply cursor-pointer text-[#597363] text-[13px] font-[650];
+}
+
+.note-options[open] summary {
+  @apply mb-[20px];
+}
+
+.note-options label {
+  @apply mb-[10px];
+}
+
+.highlight.has-note {
+  @apply [border-bottom:2px_dotted_#597363];
+}
+
+.selection-bar button:first-of-type {
+  @apply [background:#dcebdc] font-bold;
+}
+
+@media (max-width:760px) {
+  .backdrop:has(.note-content) {
+    @apply items-end p-0;
+  }
+
+  .backdrop:has(.note-content) .modal {
+    @apply w-full max-h-[85dvh] [border-radius:16px_16px_0_0] p-[24px];
+  }
+
+  .selection-bar {
+    @apply flex-wrap;
+  }
+
+  .selection-bar span {
+    @apply basis-full;
+  }
+}
+
+.note-options-title {
+  @apply text-[#597363] text-[13px] font-[650] mb-[20px];
+}
+
+.note-filters {
+  @apply flex gap-[8px] items-center mb-[10px];
+}
+
+.note-filters input {
+  @apply m-0! min-w-0;
+}
+
+.note-filters select {
+  @apply max-w-[130px] [border:1px_solid_#e3e9e2];
+  @apply rounded-[6px] [padding:10px_5px] [background:#fbfcfa] text-[#597363] text-[12px];
+}
+
+.annotation-focus {
+  @apply [outline:3px_solid_#547f63];
+  @apply outline-offset-[3px];
+}
+
+.practice-panel h3 {
+  @apply [font:20px_Georgia,serif] text-study-text;
+}
+
+.practice-panel p, .practice-panel>small {
+  @apply text-[12px] text-[#829287] leading-[1.5];
+}
+
+.practice-card {
+  @apply [border-bottom:1px_solid_#e8eee7] [padding:12px_0];
+}
+
+.practice-phrase {
+  @apply w-full [border:0] [background:none] text-study-text text-left font-bold [padding:4px_0];
+}
+
+.practice-phrase span {
+  @apply float-right text-[#789483] text-[11px] font-normal;
+}
+
+.practice-card p {
+  @apply text-study-text text-[14px] whitespace-pre-wrap;
+}
+
+.practice-card small {
+  @apply block text-[#789483] mt-[8px];
+}
+
+.practice-actions {
+  @apply flex gap-[8px];
+}
+
+.practice-actions button {
+  @apply [border:1px_solid_#dce8dc];
+  @apply rounded-[5px] [background:white] text-[#597363] [padding:7px_10px] text-[12px];
+}
+
+.practice-actions button[aria-pressed=true] {
+  @apply [background:#dfece1] border-[#779c80];
+}
+
+.undo-toast {
+  @apply [background:#314f3e] bottom-[20px];
+}
+
+.editor-status {
+  @apply text-[#91a095] text-[11px] [margin:-8px_0_14px];
+}
+
+.modal-footer {
+  @apply gap-[8px] flex-wrap;
+}
+
+.note-row {
+  @apply flex items-start [border-bottom:1px_solid_#edf0ec] gap-[8px];
+}
+
+.note-row .note-item {
+  @apply [border:0] min-w-0 [overflow-wrap:anywhere];
+}
+
+.note-row-jump {
+  @apply flex-none [border:0];
+  @apply rounded-[5px] [background:#f5f8f4] text-[#466d52] [padding:5px_8px] mt-[10px] text-[12px];
+}
+
+.level-settings {
+  @apply pb-[16px] [border-bottom:1px_solid_#e3e9e2];
+}
+
+.level-settings label {
+  @apply mb-[8px] text-[13px] text-study-text tracking-[0];
+}
+
+.level-settings select {
+  @apply w-full [padding:10px_12px] [border:1px_solid_#dce4db];
+  @apply rounded-[6px] [background:#fbfcfa] text-study-text [font:inherit];
+}
+
+.level-settings p {
+  @apply [margin:8px_0_0] text-[13px] leading-[1.5] text-[#51695b];
+}
+
+.doc-row {
+  @apply flex items-center gap-[8px] [border-bottom:1px_solid_#edf0ec];
+}
+
+.doc-row .doc-item {
+  @apply flex-1 min-w-0 [border-bottom:0];
+}
+
+.doc-row .doc-item>span:nth-child(2) {
+  @apply min-w-0 [overflow-wrap:anywhere];
+}
+
+.doc-row .danger {
+  @apply flex-none [border:1px_solid_#ead8d3];
+  @apply rounded-[6px] [background:#fff8f6] text-[#985447] [padding:9px_12px] font-[650];
+}
+
+.doc-row .danger:hover:not(:disabled) {
+  @apply [background:#f8e8e4] border-[#d7aaa0];
+}
+
+.doc-row .danger:focus-visible {
+  @apply [outline:2px_solid_#985447];
+  @apply outline-offset-[2px];
+}

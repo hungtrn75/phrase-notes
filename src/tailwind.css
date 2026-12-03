@@ -1,10 +1,15 @@
-@layer theme, utilities;
+@layer theme, components, utilities;
 @import "tailwindcss/theme.css" layer(theme);
+@import "./tailwind/listening.css" layer(components);
+@import "./tailwind/shadowing.css" layer(components);
+@import "./tailwind/chunk-practice.css" layer(components);
+@import "./tailwind/workspace.css" layer(components);
 @import "tailwindcss/utilities.css" layer(utilities) source(none);
-@source "./dictation";
+@source "./";
 
 @theme {
   --font-study-heading: Georgia, serif;
+  --font-study-sans: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --color-study-ink: #26352f;
   --color-study-text: #34483c;
   --color-study-muted: #526a5d;

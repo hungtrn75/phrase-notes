@@ -6,7 +6,6 @@ import {parseChunkInput} from './chunkInput';
 import {englishLevels,type EnglishLevel} from './geminiKeys';
 import {PracticeGlossary,SpeakingExercise,type PracticeFeedback as Feedback,type PracticeRecording,type SpokenFeedback,type SpokenTurn,type Vocabulary} from './SpeakingExercise';
 import {dailyReviews,dueReviews,modes,recordIssue,recordReview,reviewId,type Chunk,type Library,type Mode,type RecurringIssue} from './reviewSchedule';
-import './chunk-practice.css';
 
 type Task = Chunk & {mode:Mode; chunkId:string; focus?:RecurringIssue; avoid?:string};
 type Question = {id:string; question:string; example:string; hints:string[]; glossary:Vocabulary[]};

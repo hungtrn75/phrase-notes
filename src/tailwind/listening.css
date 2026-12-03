@@ -1,0 +1,63 @@
+.listening {
+  @apply [background:#f8fbf7] [border:1px_solid_#e2ece1];
+  @apply rounded-[9px] p-[24px];
+}
+
+.listening-heading {
+  @apply flex justify-between gap-[16px];
+}
+
+.listening-heading h3 {
+  @apply [font:24px_Georgia,serif] [margin:8px_0];
+}
+
+.listening-heading p {
+  @apply text-[13px] text-[#718578] [margin:0_0_18px];
+}
+
+.listening-count {
+  @apply whitespace-nowrap text-[#718578] text-[13px];
+}
+
+.listening-actions, .listening-footer {
+  @apply flex gap-[8px] flex-wrap;
+}
+
+.listening-actions button, .listening-footer button {
+  @apply [border:1px_solid_#dce8dc];
+  @apply rounded-[6px] [padding:9px_12px] [background:white] text-[#45634e];
+}
+
+.listening-actions button:first-child {
+  @apply [background:#355b42] text-white border-[#355b42];
+}
+
+.listening-mask {
+  @apply whitespace-pre-wrap [overflow-wrap:anywhere] [font:24px/1.9_Georgia,serif] tracking-[.08em];
+  @apply [background:#fff] [border:1px_solid_#e6ebe4];
+  @apply rounded-[7px] p-[20px] [margin:18px_0] text-[#76877c];
+}
+
+.listening-correct {
+  @apply text-[#315c3e];
+}
+
+.listening-input-label {
+  @apply tracking-[.8px];
+}
+
+.listening-input-label input {
+  @apply text-[16px]!;
+}
+
+.listening-feedback {
+  @apply min-h-[25px] text-[#5a7964] text-[13px] mb-[14px];
+}
+
+.listening-footer {
+  @apply justify-between;
+}
+
+.listening-footer button:disabled {
+  @apply opacity-[.4];
+}

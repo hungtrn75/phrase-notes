@@ -6,7 +6,6 @@ import {ref as storageRef,uploadBytes,getDownloadURL,deleteObject} from 'firebas
 import type {Doc} from './model';
 import {estimateTimings} from './audioAlignment';
 import {Listening} from './Listening';
-import './shadowing.css';
 
 type Line={speaker:string;en:string;vi:string;ipa?:string;marked?:string;pronunciationNote?:string;audioPath?:string;start?:number;end?:number};
 type Lesson={id:string;documentId:string;title:string;topic?:string;level?:string;lines:Line[];audioPath?:string;audioDuration?:number;timingEstimated?:boolean;createdAt:string};

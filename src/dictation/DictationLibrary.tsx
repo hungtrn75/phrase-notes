@@ -4,7 +4,6 @@ import {DictationExercise} from './Dictation';
 import {readSegments, readYouTubeSource, type Lesson} from './lesson';
 import {addLesson, getAudioType, getLessonAudio, observeLessons} from './repository';
 import {card, cardHeader, cardHeading, focusRing, formLabel, primaryButton, secondaryButton} from './styles';
-import '../tailwind.css';
 
 const uploadField = 'mt-2 block max-w-full text-sm! font-normal! file:mr-2 file:rounded-md file:border file:border-study-line file:bg-green-50 file:px-3 file:py-1.5';
 

@@ -16,7 +16,7 @@ import {createReadingSegments} from './readingSegments';
 import {visibleNotes} from './visibleNotes';
 import {layoutInlineNotes,noteHeight,type NoteAnchor} from './inlineNoteLayout';
 import type {User} from 'firebase/auth';
-import './style.css';
+import './tailwind.css';
 
 type AppSection='documents'|'shadowing'|'chunks'|'dictation';
 const Dictation=lazy(()=>import('./dictation/DictationLibrary').then(module=>({default:module.DictationLibrary})));

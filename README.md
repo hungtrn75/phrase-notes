@@ -18,7 +18,7 @@ Mở http://127.0.0.1:5173. Dùng cùng địa chỉ và trình duyệt để m�
 
 `npm run build` kiểm tra TypeScript và tạo bản build; `npm test` chạy kiểm thử.
 
-Màn Nghe chép dùng Tailwind CSS 4 qua Vite. Các lớp Tailwind được biên dịch từ `src/dictation` theo cấu hình trong `src/tailwind.css`, với Preflight tắt.
+Giao diện web dùng Tailwind CSS 4 qua Vite. Cấu hình nằm trong `src/tailwind.css`, với Preflight tắt. Các kiểu dùng chung và selector cho trạng thái tương tác được tổ hợp bằng `@apply` trong `src/tailwind/`.
 
 ## Phạm vi hiện tại
 

@@ -1,0 +1,184 @@
+.chunk-workspace {
+  @apply max-w-[1100px] m-auto [padding:36px_24px_64px];
+}
+
+.chunk-workspace h1 {
+  @apply [font:clamp(30px,5vw,42px)_Georgia,serif] [margin:0_0_26px];
+}
+
+.chunk-workspace h2 {
+  @apply [font:24px/1.35_Georgia,serif] [margin:0_0_16px] [overflow-wrap:anywhere];
+}
+
+.chunk-grid {
+  @apply grid grid-cols-2 gap-[18px] items-start;
+}
+
+.chunk-card {
+  @apply min-w-0 max-w-[760px];
+}
+
+.chunk-card form+h2 {
+  @apply mt-[28px];
+}
+
+.chunk-card label {
+  @apply text-[13px] tracking-[0] text-[#51695b];
+}
+
+.chunk-card select {
+  @apply block mt-[8px] p-[10px] [border:1px_solid_#dce4db];
+  @apply rounded-[6px] [background:#fbfcfa] text-[inherit] [font:inherit];
+}
+
+.chunk-meta {
+  @apply text-[13px] text-[#51695b] leading-[1.5];
+}
+
+div.chunk-meta, .chunk-actions {
+  @apply flex items-center gap-[8px] flex-wrap;
+}
+
+div.chunk-meta {
+  @apply justify-between mb-[18px];
+}
+
+.chunk-error, .chunk-feedback {
+  @apply p-[15px] rounded-[8px] leading-[1.5];
+}
+
+.chunk-error {
+  @apply [background:#fff1ed] text-[#864139];
+}
+
+.chunk-feedback {
+  @apply [background:#eef5ee] mt-[18px] [overflow-wrap:anywhere];
+}
+
+.chunk-example {
+  @apply text-[18px];
+}
+
+.chunk-list, .chunk-retry-list {
+  @apply p-0 list-none;
+}
+
+.chunk-list li {
+  @apply flex items-start gap-[7px] [border-top:1px_solid_#edf0ec] [padding:10px_0] [overflow-wrap:anywhere];
+}
+
+.chunk-list li>div, .chunk-list li>form {
+  @apply flex-1 min-w-0;
+}
+
+.chunk-list p {
+  @apply [margin:4px_0_0] text-[#51695b] text-[13px] whitespace-pre-wrap;
+}
+
+.chunk-list .button {
+  @apply [padding:7px_9px];
+}
+
+.chunk-retry-list li {
+  @apply [padding:6px_0] [overflow-wrap:anywhere];
+}
+
+@media (max-width:740px) {
+  .chunk-grid {
+    @apply grid-cols-[1fr];
+  }
+
+  .chunk-workspace {
+    @apply px-[16px];
+  }
+
+  .chunk-card {
+    @apply p-[18px];
+  }
+}
+
+.chunk-hints {
+  @apply [margin:14px_0] [padding:10px_14px] [border:1px_solid_#dce4db];
+  @apply rounded-[7px] [background:#fbfcfa] text-[14px] leading-[1.5];
+}
+
+.chunk-hints summary, .chunk-settings-link {
+  @apply text-[#31553e] cursor-pointer font-[650];
+}
+
+.chunk-hints p, .chunk-hints ul, .chunk-hints dl {
+  @apply [margin:10px_0_0];
+}
+
+.chunk-hints ul {
+  @apply ps-[20px];
+}
+
+.chunk-hints dl>div+div {
+  @apply mt-[8px];
+}
+
+.chunk-hints dt {
+  @apply font-[650];
+}
+
+.chunk-hints dd {
+  @apply m-0;
+}
+
+.chunk-settings-link {
+  @apply [border:0] [background:none] [padding:2px_6px] underline [font-size:inherit];
+}
+
+.spoken-player {
+  @apply block w-full mt-[14px];
+}
+
+.chunk-today {
+  @apply flex items-center justify-between gap-[16px] flex-wrap mb-[18px] [background:#f0f6ef];
+}
+
+.chunk-today h2 {
+  @apply mb-[6px];
+}
+
+.chunk-today p {
+  @apply [margin:6px_0] leading-[1.5];
+}
+
+.chunk-side {
+  @apply grid gap-[18px] min-w-0;
+}
+
+.chunk-issues {
+  @apply p-0 list-none;
+}
+
+.chunk-issues li {
+  @apply [border-top:1px_solid_#edf0ec] [padding:9px_0] [overflow-wrap:anywhere];
+}
+
+.chunk-issues p {
+  @apply [margin:5px_0] text-[14px];
+}
+
+.chunk-notice {
+  @apply z-20 [background:#314f3e];
+}
+
+.chunk-notice a {
+  @apply ms-[12px] text-white;
+}
+
+.chunk-list li:target {
+  @apply [outline:2px_solid_#779c80];
+  @apply outline-offset-[2px];
+}
+
+.chunk-hints blockquote {
+  @apply [margin:10px_0_4px];
+}
+
+.chunk-hints a {
+  @apply text-[#31553e];
+}
