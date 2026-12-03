@@ -1,6 +1,21 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
+    match /users/{userId}/dictation/{lessonId} {
+      allow read: if request.auth != null && request.auth.uid == userId;
+      allow create: if request.auth != null && request.auth.uid == userId
+        && request.resource.data.keys().hasOnly(['title', 'youtube', 'segments', 'audioDurationMs', 'createdAt'])
+        && request.resource.data.title is string
+        && request.resource.data.title.size() > 0 && request.resource.data.title.size() <= 160
+        && request.resource.data.youtube is map
+        && request.resource.data.segments is list
+        && request.resource.data.segments.size() > 0 && request.resource.data.segments.size() <= 250
+        && request.resource.data.audioDurationMs is int && request.resource.data.audioDurationMs > 0
+        && request.resource.data.createdAt == request.time;
+      allow update: if request.auth != null && request.auth.uid == userId
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['progress'])
+        && (!('progress' in request.resource.data) || request.resource.data.progress is map);
+    }
     match /users/{userId}/shadowing/{lessonId} {
       allow read, write: if request.auth != null && request.auth.uid == userId;
     }

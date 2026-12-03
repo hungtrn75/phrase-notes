@@ -46,6 +46,12 @@ Trong **Cài đặt Gemini**, người dùng có thể lưu nhiều API key, đ�
 
 Thêm `VITE_FIREBASE_STORAGE_BUCKET` vào `.env.local` hoặc `.env` bằng tên bucket trong Firebase Console, bật Cloud Storage for Firebase, và áp dụng `storage.rules` cùng `firestore.rules` trước khi tạo bài. Khởi động lại server sau khi đổi cấu hình. Gemini tạo một file WAV cho toàn bộ tài liệu bằng model TTS và giọng Orus (có hướng dẫn phát âm Mỹ); file được lưu ở Storage của tài khoản. Mốc đầu/cuối câu được ước lượng theo độ dài văn bản và khoảng lặng, có thể chỉnh thủ công khi luyện. Mỗi tài liệu hỗ trợ tối đa 6.000 ký tự khi tạo audio. Nội dung tạo sinh có thể khác biệt về giọng và phát âm. Việc gọi Gemini TTS và sử dụng Storage có thể phát sinh chi phí hoặc cần gói thanh toán phù hợp. Bài cũ dùng giọng thiết bị cần tạo lại để có audio Gemini. API key và nội dung được gửi tới Google khi tạo bài.
 
+## Nghe chép chính tả từ YouTube
+
+Sau khi đăng nhập, mở **Nghe chép → Nhập bài từ YouTube**. Nhập tên bài, đường dẫn video, tệp audio và tệp JSON đã căn mốc. Tệp JSON có mảng `segments`, mỗi phần tử có `text`, `startMs` và `endMs` tính bằng mili giây từ đầu tệp audio. Ví dụ về định dạng một câu là `{ "text": "See you tomorrow.", "startMs": 2000, "endMs": 3200 }`.
+
+Bài nghe và tiến độ được lưu riêng theo tài khoản trong Firestore. Tệp audio được lưu trong Firebase Storage. Cần cấu hình `VITE_FIREBASE_STORAGE_BUCKET` và áp dụng cả `firestore.rules` lẫn `storage.rules` vào đúng dự án Firebase trước khi nhập bài.
+
 ## Firebase Hosting
 
 `firebase.json` cấu hình Hosting phục vụ giao diện và chuyển `/api/**` tới Cloud Function xác thực Firebase ID token trước khi gọi Gemini. Firebase Hosting + Cloud Functions cần gói Blaze; các yêu cầu qua Hosting có giới hạn 60 giây, vì vậy tạo Shadowing hoặc audio dài có thể bị timeout. Cần kiểm thử thực tế bằng Firebase Emulator và tài khoản của bạn trước khi triển khai.

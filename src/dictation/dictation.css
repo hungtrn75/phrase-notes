@@ -1,0 +1,118 @@
+.dictation-page {
+  max-width: 1060px;
+  margin: 0 auto;
+  padding: clamp(32px, 6vw, 68px) 24px 64px;
+}
+
+.dictation-heading {margin-bottom: 30px;}
+.dictation-heading p {margin: 0; color: #526a5d;}
+.dictation-heading a {color: #315b42;}
+.dictation-back {margin-bottom: 6px;}
+.dictation-heading h1 {
+  margin: 8px 0 12px;
+  font: 400 clamp(2.25rem, 6vw, 3.75rem)/1.08 Georgia, serif;
+  letter-spacing: -.035em;
+}
+
+.dictation-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 250px;
+  gap: 20px;
+  align-items: start;
+}
+
+.dictation-card {
+  padding: clamp(20px, 4vw, 32px);
+  border: 1px solid #e1e8df;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.dictation-card h2 {margin: 0; font: 400 1.65rem/1.2 Georgia, serif;}
+.dictation-progress {grid-area: 1 / 2;}
+.dictation-exercise, .dictation-summary {grid-area: 1 / 1;}
+.dictation-progress p {margin: 10px 0; font-size: .9rem; color: #526a5d;}
+.dictation-progress progress {width: 100%; height: 8px; accent-color: #456b53;}
+
+.dictation-sentences {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.dictation-sentences button {
+  min-width: 44px;
+  height: 44px;
+  border: 1px solid #dce4db;
+  border-radius: 7px;
+  background: #fff;
+  color: #34483c;
+  font-weight: 650;
+}
+
+.dictation-sentences [data-result="correct"] {background: #e7f1e8; color: #29543b;}
+.dictation-sentences [data-result="revealed"] {background: #faf0dd; color: #6e5024;}
+.dictation-sentences [aria-current="step"] {border: 2px solid #31543f;}
+.dictation-page button:focus-visible, .dictation-page select:focus-visible, .dictation-page a:focus-visible {
+  outline: 2px solid #49745a;
+  outline-offset: 3px;
+}
+
+.dictation-exercise-heading, .dictation-player, .dictation-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.dictation-exercise-heading {justify-content: space-between;}
+.dictation-speed {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  color: #526a5d;
+  font-size: .85rem;
+  letter-spacing: 0;
+}
+
+.dictation-speed select {
+  min-height: 44px;
+  padding: 6px 8px;
+  border: 1px solid #dce4db;
+  border-radius: 7px;
+  background: #fff;
+  color: #34483c;
+  font: inherit;
+}
+
+.dictation-player {margin: 22px 0 26px;}
+.dictation-player .primary span {margin: 0 8px 0 0;}
+.dictation-player button, .dictation-actions button {min-height: 44px;}
+.dictation-answer {margin-bottom: 12px; color: #34483c; font-size: .9rem; letter-spacing: 0;}
+.dictation-answer input[type="text"] {font-size: 1rem; min-height: 50px;}
+.dictation-answer input[aria-invalid="true"] {border-color: #a85345;}
+.dictation-feedback {min-height: 38px; padding-bottom: 14px; font-size: .9rem; color: #29543b;}
+.dictation-feedback p {margin: 6px 0 0; color: #26352f; line-height: 1.55;}
+.dictation-feedback[data-result="incorrect"], .dictation-error {color: #923d31;}
+.dictation-actions {justify-content: flex-end; padding-top: 16px; border-top: 1px solid #e6ebe4;}
+.dictation-actions button:first-child {margin-right: auto;}
+.dictation-summary p {color: #526a5d;}
+.dictation-summary .button {margin-top: 8px;}
+.dictation-list-error {margin-bottom: 18px;}
+.dictation-lesson-list {margin: 18px 0 0; padding: 0; list-style: none;}
+.dictation-lesson-list .doc-item {min-height: 56px;}
+.dictation-import {max-width: 650px;}
+.dictation-import fieldset {margin: 22px 0 0; padding: 0; border: 0; min-width: 0;}
+.dictation-import label {color: #34483c; font-size: .9rem; letter-spacing: 0;}
+.dictation-import input[type="file"] {display: block; max-width: 100%; margin-top: 8px; font-weight: 400;}
+.dictation-import p {font-size: .9rem; line-height: 1.5;}
+.dictation-import-actions {display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; margin-top: 18px;}
+
+@media (max-width: 700px) {
+  .dictation-page {padding-inline: 16px;}
+  .dictation-layout {grid-template-columns: minmax(0, 1fr);}
+  .dictation-exercise, .dictation-summary, .dictation-progress {grid-area: auto;}
+  .dictation-progress {order: 1;}
+}
